@@ -37,7 +37,7 @@ def verify(args):
     st = args.statement.read_text(encoding="utf-8")
     if hashlib.sha256(st.encode()).hexdigest() != STATEMENT_HASH:
         raise SystemExit("The upstream statement differs from the checked revision.")
-    with TemporaryDirectory(dir=project.parent) as tmp:
+    with TemporaryDirectory(dir=args.scratch_dir or project.parent) as tmp:
         work = Path(tmp)
         module = work / "OMAStatements" / "S_oeis_a392732.lean"
         module.parent.mkdir()
@@ -81,4 +81,5 @@ if __name__ == "__main__":
     parser.add_argument("--mathlib-project", type=Path, required=True)
     parser.add_argument("--statement", type=Path, required=True)
     parser.add_argument("--lake", default="lake")
+    parser.add_argument("--scratch-dir", type=Path, help="existing directory for temporary Lean files")
     verify(parser.parse_args())

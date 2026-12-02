@@ -22,7 +22,7 @@ python verify.py --mathlib-project /path/to/formal-conjectures --statement /path
 python check.py
 ```
 
-`verify.py` 支持 `--lake /path/to/lake`。它验证题面内容的 SHA-256（统一 LF），在独立临时目录编译，按原题类型复核 R2 的结论，并分别审计 11 条声明。允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。上游题面的开放声明带有占位证明，归约只取其类型，内核审计排除了该占位证明的依赖。
+`verify.py` 支持 `--lake /path/to/lake`。通过 `--scratch-dir /path/to/work` 可指定已有的临时目录。它验证题面内容的 SHA-256（统一 LF），在独立临时目录编译，按原题类型复核 R2 的结论，并分别审计 11 条声明。允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。上游题面的开放声明带有占位证明，归约只取其类型，内核审计排除了该占位证明的依赖。
 
 ## 有限计算
 
