@@ -1,0 +1,29 @@
+复跑说明
+
+square_search.cpp 使用 GMP 精确整数运算和 C++ 标准线程。平方根有 d 位时，
+把其平方写成 H·10^d+L。总数位和为9，H、L恰有一个数位和不超过4。
+高半枚举低权重H，并逐个检查所属平方区间的全部3倍数根。低半逐位提升
+根，在已经确定的平方数位和超过4时剪枝。零前导根位仍然参与后续提升。
+没有浮点运算，也没有使用OEIS搜索界限来剪枝。
+
+为了让12个线程均匀工作，低半以256次节点访问为一批，将尚未处理的栈
+状态交回共享任务队列。高半按根的位数动态派工。调度方式不影响枚举集合。
+每个根的H/L来源和实际位数都写进 -roots.txt，便于独立重算平方及分半。
+
+本机 Windows 编译
+  g++ -O3 -std=c++17 -pthread -IK:/Anacon/Library/include square_search.cpp K:/Anacon/Library/lib/gmp.lib -o square_search.exe
+运行时将 K:/Anacon/Library/bin 加入 PATH。Linux 上可用
+  g++ -O3 -std=c++17 -pthread square_search.cpp -lgmp -o square_search
+
+运行参数依次是最大根位数、工作线程数、输出文件前缀
+  square_search.exe 385 12 run385
+  python verify_output.py run385 385
+
+小范围校验
+  square_search.exe 6 4 check6
+  python verify_output.py check6 6
+验证器逐个检查输出根、重复根、分半分类、每位数的计数，以及显式标准族。
+根位数至多6时，它还直接遍历全部整数做集合比较。
+
+-verified.json 记录已复算的计数和结果文件SHA-256。根的输出顺序随线程调度
+而变化，哈希仅对应具体执行生成的文件。

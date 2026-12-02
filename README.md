@@ -20,6 +20,13 @@ python mo-461569/crosscheck_square_halves.py 193 --workers 4
 
 Lean 检查使用 Lean 4.33.1 及对应的 Mathlib。在配置好该版本 Mathlib 的 Lake 项目中执行 `lake env lean /path/to/TwoDigitProduct.lean`。
 
+
+### 后续研究
+
+- [数位和的通用高度界](mo-461569/digit-sum-bounds.md)把任意给定根数位和的例外化为显式有限搜索。数位和为 12 的非标准根恰有 39、48、318。
+- [有符号构造的分类](mo-461569/research-constructions/signed_blocks_energy25.txt)处理形如 |P(10^k)| 的根，其中 k≥2、整系数多项式的系数平方和≤25。
+- [独立复核记录](mo-461569/research-audit/独立审计记录.txt)列出已检查的证明步骤与计算边界。[C++ / GMP 搜索](mo-461569/research-audit/new-search/square_search.cpp)完成了 n<10^225 的全范围检查，共 25,891 个根，仍为原来的 17 个例外。[225 位结果](mo-461569/research-audit/new-search/run225-v2-verified.json)
+
 ## 只含 2、3、6 的整数
 
 OEIS A394227 收集能被各位数字之积整除、且仅含 2、3、6 的正整数。这里给出一个 33 位实例 322236222362262362223323262222336，证明对所有 B ≤ 10^19 均有大于 B 的实例。OEIS 的既有数表也已蕴含这个有限结论。序列的无穷性仍然开放。[Lean 证明](proofs/oeis-a394227.R1.H1.lean) · [既有数表](https://oeis.org/A394227/b394227.txt)

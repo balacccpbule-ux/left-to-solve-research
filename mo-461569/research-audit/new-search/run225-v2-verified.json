@@ -1,0 +1,30 @@
+{
+  "digits": 225,
+  "total_roots": 25891,
+  "regular_roots": 25874,
+  "exceptions": [
+    9,
+    18,
+    39,
+    45,
+    48,
+    249,
+    318,
+    321,
+    348,
+    351,
+    549,
+    1149,
+    1761,
+    4899,
+    10149,
+    14499,
+    375501
+  ],
+  "high_roots": 25658,
+  "low_roots": 233,
+  "files": {
+    "run225-v2-roots.txt": "cde8c05207c2573ff3e4c68fd13d8b5f312a826afaf71bb2fa3af7f822aebdb3",
+    "run225-v2-counts.tsv": "60e7aba071cf300e1056902f981b4faed23c0a6780f0a7309c88661e067736f5"
+  }
+}
