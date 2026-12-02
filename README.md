@@ -1,0 +1,27 @@
+# Left to Solve 数学研究记录
+
+## 平方数的十进制数位和为 9
+
+设正整数 n 的末位非零，且 n² 的十进制各位之和等于 9。原题问，超过 375501 的 n 是否都能写成 10^a+10^b+1、5·10^a+1 或 10^a+5。一般情形仍然开放。[原题](https://mathoverflow.net/questions/461569) · [OEIS A384095](https://oeis.org/A384095) · [卡池](https://lefttosolve.com/p/mo-461569)
+
+- 两个独立程序完整检查了 n < 10^193，共得 19123 个根，其中 19106 个属于上述三族，其余 17 个与 OEIS 表一致。
+- 对 n=A·10^k+B，将平方展开的三项分别写成十进制再相加。如果某个切分恰好产生一个单位进位，全部可能的根是 18、45、321、351。书面论证不限制 n 的位数。
+- [稀疏平方根与进位证明](mo-461569/平方数题-稀疏平方根与进位证明.txt)给出一般性论证、有限计算的覆盖证明和已知边界。[较早的数位与整除结果](mo-461569/数位和为9的平方数-部分结果.txt)包括平方末两位为 16 时的指数下界。
+- [TwoDigitProduct.lean](mo-461569/TwoDigitProduct.lean) 是大指数矛盾引理的 Lean 证明。完整分类的其余步骤由书面证明和精确整数程序支撑。
+
+在仓库根目录，用 Python 3.8 或更高版本执行以下命令。193 位的两项计算均可用参数 6 先做小范围核验。
+
+```sh
+python mo-461569/check_carry_cases.py
+python mo-461569/verify_suffix16.py
+python mo-461569/search_square_halves.py 193 --workers 4
+python mo-461569/crosscheck_square_halves.py 193 --workers 4
+```
+
+Lean 检查使用 Lean 4.33.1 及对应的 Mathlib。在配置好该版本 Mathlib 的 Lake 项目中执行 `lake env lean /path/to/TwoDigitProduct.lean`。
+
+## 只含 2、3、6 的整数
+
+OEIS A394227 收集能被各位数字之积整除、且仅含 2、3、6 的正整数。这里给出一个 33 位实例 322236222362262362223323262222336，证明对所有 B ≤ 10^19 均有大于 B 的实例。OEIS 的既有数表也已蕴含这个有限结论。序列的无穷性仍然开放。[Lean 证明](proofs/oeis-a394227.R1.H1.lean) · [既有数表](https://oeis.org/A394227/b394227.txt)
+
+该 Lean 文件使用 Left to Solve 的 OMAReductions.R_oeis_a394227_R1 模块。[上游归约](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a394227.R1.lean)
