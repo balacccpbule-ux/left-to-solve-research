@@ -1,0 +1,16 @@
+MO 497283 / verification on 2026-12-02
+Afires: project initiation and research coordination (GitHub balacccpbule-ux).
+Toolchain: Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474,
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+Inside a Lake environment with this Mathlib, from mo-497283 run:
+  lake env lean -DwarningAsError=true Runs.lean
+  lake env lean -DwarningAsError=true RunDP.lean
+These files only import public Mathlib modules. Both strict compilations exited 0.
+
+Checking Runs
+'GridRooks.placementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+RunDP.subsetDP_eq_count : propext, Classical.choice, Quot.sound
+RunDP.card_KMatching_eq_subsetDP : propext, Classical.choice, Quot.sound
+Direct physical attacks versus row-state DP: all 512 subboards of 3 x 3.
+Band formula versus general DP: 961 row/column choices through 4 x 4.
+MO 497283: degree 6; coefficients [1, 39, 573, 4036, 14325, 24375, 15625]
