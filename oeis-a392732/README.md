@@ -11,6 +11,8 @@
 
 R2 的 H3 **尚未在本提交中形式化证明**。`Collision.lean` 中的四条补充引理验证了构造的平移恒等式、中间区间估计、$2^{12t+1}\equiv2\pmod{105}$ 以及五个整数的固定因子。上游此前的 R1 把原题第 (iii) 项直接列作假设。R2 证明了模 $4n$ 的分离性质，并将余下的条件改写为与底数无关的 Carmichael 整除问题。[已有 R1 投稿](https://github.com/lefttosolve2/open-math-agents/pull/162963)
 
+Afires（项目发起与研究协调）。数学推导、Lean 形式化、程序复核及本说明由 Codex 完成。Afires 未参与数学推导或审阅。平台账号为 `balacccpbule-ux`。
+
 ## 内核复核
 
 使用 Lean 4.33.1，formal-conjectures 提交 `9097e2f90e66d2f6244209cb1c07f7120d17ec53`，Mathlib 提交 `0df444a360eaa60ab8c11dca51a86af692955474`。先下载上面的上游题面，再将以下路径替换为本机已有 Mathlib 编译缓存的工程和题面文件。
