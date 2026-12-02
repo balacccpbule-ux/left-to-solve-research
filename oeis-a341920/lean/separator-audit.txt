@@ -1,0 +1,28 @@
+Clean Lean kernel verification on 2026-12-02.
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Command: python oeis-a341920/lean/check_kernel.py /path/to/formal-conjectures --separator
+Exit code: 0
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking CountingPrototype.lean
+Checking SeparatorRegion.lean
+Checking TriangleCut.lean
+Checking SeparatorLaminar.lean
+Checking CoreCollapse.lean
+'A341920.DiskCount.Separator.star_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.face_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.face_boundary_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.unique_region_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.unique_triangle_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.triangle_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.interior_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.interior_of_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.interiors_laminar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.rim_eq_of_interior_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.contained_in_outermost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.outermost_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.restore_rawCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.raw_edge_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.rawCore_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.Separator.rawCore_simple' depends on axioms: [propext, Classical.choice, Quot.sound]

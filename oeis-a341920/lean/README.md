@@ -16,13 +16,27 @@ Afires（项目发起与研究协调）发起并协调本项目。数学推导�
 | [DiskSeries.lean](DiskSeries.lean) | 用指标双射把有限的面填充数写成级数乘积的系数，从有限分离公式得到代换恒等式。 |
 | [TutteInputs.lean](TutteInputs.lean) | 用无分离限制的两条阶乘计数公式确定参数级数，得到以三个计数命题为前提的最终定理。 |
 
+## 核心切割与恢复
+
+把外部区域也当作对偶图的一个节点。给定剖分图上的三角环，禁止沿对偶图跨越其三条边，从外部到不了的面组成 `interiorFaces`。以下结论直接使用有限剖分模型的公理，均不调用 `TutteCountingInputs`。
+
+| 文件 | 在核心分解中的作用 |
+|---|---|
+| [SeparatorRegion.lean](SeparatorRegion.lean) | 在模 2 系数下，每个边循环恰是一条面链的边界。证明用顶点链的连通性将边界边上的信息传播到所有面，再用欧拉示性数确定维数。 |
+| [TriangleCut.lean](TriangleCut.lean) | 从对偶图删去三条跨越环边的通道后，恰有两个连通分支。面链在内侧取 1，外部节点取 0。 |
+| [SeparatorLaminar.lean](SeparatorLaminar.lean) | 任意两条三角环的内侧面集包含、被包含或不交。不同极大分离环所围的面集两两不交。它们可以共用边或顶点。把取出的原始面放回可恢复原带标号面族。 |
+| [CoreCollapse.lean](CoreCollapse.lean) | 同时以一个面替换各个极大区域后，核心没有外边界弦，核心图中的每个三角环都是面。 |
+
+这已给出从输入剖分提取核心面族的方法。核心仍沿用原顶点编号。要取得同构类上的填充双射，还须删去闲置顶点并证明核心和各个填充物满足完整圆盘公理，构造从任意核心与独立三角填充出发的反向粘合，证明两种操作互逆并在固定边界同构下良定义。按面数和内点分配取基数，才能得到 `TutteCountingInputs.separator` 的等式。
+
 ## 复现
 
 使用 Lean 4.33.1，Mathlib 修订 `0df444a360eaa60ab8c11dca51a86af692955474`。已配置的 formal-conjectures 项目修订为 `9097e2f90e66d2f6244209cb1c07f7120d17ec53`。从研究仓库根目录运行
 
 ```sh
 python oeis-a341920/lean/check_kernel.py /path/to/formal-conjectures
+python oeis-a341920/lean/check_kernel.py /path/to/formal-conjectures --separator
 python oeis-a341920/check.py --core-degree 65 --oeis
 ```
 
-第一条命令在新建的临时目录中逐个编译，并检查所列定理的公理依赖。第二条命令独立按分离公式重建到 65 阶，再用 Andrew Howroyd 提供的 OEIS 数表比较闭式的前 500 项。脚本优先读取本地缓存，缺少缓存时下载公开数表。[OEIS 数表](https://oeis.org/A341920/b341920.txt)
+前两条命令各自在新建的临时目录中逐个编译并检查公理依赖。第二条专门核验切割、极大区域和核心收缩。第三条命令独立按分离公式重建到 65 阶，再用 Andrew Howroyd 提供的 OEIS 数表比较闭式的前 500 项。脚本优先读取本地缓存，缺少缓存时下载公开数表。[OEIS 数表](https://oeis.org/A341920/b341920.txt)
