@@ -1,0 +1,63 @@
+Independent audit of the signed-five-term lemma
+2026-12-02
+
+Claim. Let P be an integer polynomial with at most five nonzero terms. Suppose
+all coefficients of P² are nonnegative and the sum of their decimal digit sums
+is nine. Then all nonzero coefficients of P have the same sign.
+
+Remove the lowest monomial power of X and multiply P by -1 if needed, so its
+constant coefficient is positive. Its leading coefficient is also positive.
+Otherwise P(0)>0 and P(t)<0 for sufficiently large positive t; continuity
+would give a positive zero. But the nonzero polynomial P² has nonnegative
+coefficients, so it is strictly positive at every positive argument.
+
+The coefficient immediately after the constant term in P² is twice the
+constant coefficient times the second coefficient of P. It is positive.
+The analogous statement at the leading end makes the penultimate coefficient
+of P positive. This proves the claim when P has at most four nonzero terms.
+
+In the five-term case, a negative coefficient could only be in the middle.
+Write the signs and magnitudes as A,B,-C,D,E, with all five positive. Let
+the exponents initially be 0,u,w,z,t. The first negative contribution -2AC
+occurs at w and can only be cancelled by B² at 2u, so w=2u. At the other
+end -2CE can only be cancelled by D², so 2u+t=2z. Put z=2u+v; then the
+positions are 0,u,2u,2u+v,2u+2v, with u,v>0.
+
+The negative contribution -2BC occurs at 3u. The only positive terms that
+can share that exponent are 2AD if v=u, or 2AE if u=2v. Reversing the
+polynomial gives the separate condition u=v or v=2u. Together these imply
+u=v. Thus all five terms are equally spaced.
+
+After replacing X^u by X, the square coefficients are
+
+ A², 2AB, B²-2AC, 2AD-2BC, C²+2AE+2BD,
+ 2BE-2CD, D²-2CE, 2DE, E².
+
+Indices 0,1,4,7,8 are strictly positive; the other four may vanish. Their
+decimal weights therefore take at least five units in total. The two endpoint
+squares have combined weight at most six. A positive square has decimal
+weight congruent to 0,1,4 or 7 modulo 9, so its weight here is 1 or 4.
+Both endpoints cannot have weight 4. If A² has weight 1, A is a power of
+10 and A is 1 modulo 9. If its weight is 4, A is 2 or 7 modulo 9. The same
+applies to E. Hence the only endpoint residue pairs are
+
+ (1,1), (1,2), (1,7), (2,1), (7,1).
+
+For the five forced-positive coefficients, take the smallest positive
+representative of the coefficient modulo 9 (zero residue contributes nine).
+For the other four, take the smallest nonnegative representative. These are
+lower bounds for their decimal weights. Independent enumeration of B,C,D
+modulo 9 gives the following minimum totals in the five endpoint cases:
+
+ 10, 16, 18, 16, 18.
+
+Every total exceeds nine, which proves the claim. The enumeration has 3645
+tuples. check_signed_five.py uses an ordinary signed polynomial convolution.
+SignedFiveModNine.lean computes the explicit nine coefficient expressions and
+checks the five lower bounds by kernel reduction. The two implementations
+therefore share the mathematical formulas but implement the coefficient
+calculation differently.
+
+This claim alone concerns signed polynomials with at most five terms. Its use
+in a decimal-field argument also requires the separate correspondence between
+decimal fields, the constructed polynomial, and the coefficient digit weight.

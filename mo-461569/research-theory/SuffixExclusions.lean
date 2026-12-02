@@ -104,4 +104,37 @@ theorem square_add_224 (x m : ℕ) (hm : 2≤m) (eq : x^2=10^m+224) :
     norm_num at r
     exact False.elim (no ⟨x%19, Nat.mod_lt _ (by decide)⟩ (by simpa only [← Nat.pow_mod] using r))
 
+/-- Once the largest exponent of the 1024 branch is odd, the smaller
+exponent must be even. -/
+theorem even_lower_1024 (x a b : ℕ) (ha : a%2=1)
+    (eq : x^2=10^a+10^b+1024) : b%2=0 := by
+  by_contra neg
+  have hane : a%2≠0 := by omega
+  have reduced := congrArg (fun z : ℕ => z%11) eq
+  simp [Nat.add_mod,ten_mod_eleven,hane,neg] at reduced
+  exact (excluded_eleven x).2.2 reduced
+
+/-- The univariate 1124 branch can only have odd highest exponent. -/
+theorem odd_power_1124 (x m : ℕ) (hm : 4≤m)
+    (eq : x^2=10^m+1124) : m%2=1 := by
+  by_contra neg
+  have even : m%2=0 := by omega
+  obtain ⟨h,rfl⟩ := Nat.dvd_of_mod_eq_zero even
+  have hsq : (10:ℕ)^(2*h)=(10^h)^2 := by rw [← pow_mul,Nat.mul_comm h 2]
+  rw [hsq] at eq
+  have small : h≤2 := by
+    by_contra hneg
+    have big : 1000≤(10:ℕ)^h := by
+      have p := Nat.pow_le_pow_right (by decide : 1≤(10:ℕ)) (show 3≤h by omega)
+      simpa using p
+    have low : 10^h<x := by nlinarith only [eq]
+    have sq := Nat.pow_le_pow_left (show 10^h+1≤x by omega) 2
+    nlinarith only [eq,sq,big]
+  have he : h=2 := by omega
+  subst h
+  have test : ∀ r : Fin 17, r.val^2%17≠6 := by decide
+  have reduced := congrArg (fun z : ℕ => z%17) eq
+  norm_num at reduced
+  exact test ⟨x%17,Nat.mod_lt _ (by decide)⟩ (by simpa only [← Nat.pow_mod] using reduced)
+
 end SquareNineSuffixes

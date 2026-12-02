@@ -1,0 +1,32 @@
+{
+  "canonical_roots_sha256": "394cd66281a73fcbe0188426c6f7cbd13dd4598ab05279023233e59a9c08fc85",
+  "canonical_roots_format": "integer ascending; decimal ASCII; one LF after every root",
+  "digits": 385,
+  "total_roots": 75091,
+  "regular_roots": 75074,
+  "exceptions": [
+    9,
+    18,
+    39,
+    45,
+    48,
+    249,
+    318,
+    321,
+    348,
+    351,
+    549,
+    1149,
+    1761,
+    4899,
+    10149,
+    14499,
+    375501
+  ],
+  "high_roots": 74698,
+  "low_roots": 393,
+  "files": {
+    "run385-v3-roots.txt": "72ed357f44623c3147c89ccfbd6847fd8e455b8c5b47bf5987ec206b1c8e8dbb",
+    "run385-v3-counts.tsv": "c66551a39206c9fad4480ea1acd8a50aee5e26cb55443684b3a0106d2063ea41"
+  }
+}

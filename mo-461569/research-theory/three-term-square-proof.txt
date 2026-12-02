@@ -104,6 +104,9 @@ forcing m even. For m=2h>=6, 224<2*10^h+1 excludes a square. The m=4
 case is 10224, which is a quadratic nonresidue modulo 19. This conclusion
 is also kernel-checked in SuffixExclusions.lean. The 1124 branch contains
 the known solution m=5,Y=318 and remains open at arbitrarily large m.
+It requires odd m: if m=2h>=6, the value lies between 10^(2h) and
+(10^h+1)², since 1124<2*10^h+1. The remaining even value m=4 is
+11124, a nonsquare modulo 17. SuffixExclusions formalizes this condition.
 
 For the 1024 branch assume a=2h is even and b<=a. For h>=30 let T=10^h.
 Y²=T²+10^b+1024 gives Y+32<2T. Since 5 does not divide 64, a full
@@ -115,3 +118,7 @@ The two correction terms are both less than 2T, so 2Y=2T+10^k and
 10^k=64, impossible. Checking h<30 leaves only (h,b,Y)=(2,0,105), which
 does not meet b>=4. Thus the entire even-highest-exponent 1024 branch
 is excluded. Even1024.lean formalizes this result, including its finite part.
+In every remaining 1024 case, the highest exponent is odd and the lower
+one is even. If both exponents were odd, their ten powers would each be
+-1 modulo 11, while 1024 is 1; the sum would be -1, a nonsquare modulo 11.
+The lower-parity condition is checked by even_lower_1024 in SuffixExclusions.

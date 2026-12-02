@@ -1,0 +1,27 @@
+Verified with Lean 4.33.1, 2026-12-02.
+
+SuffixExclusions.lean compiled with exit code 0.
+SquareNineSuffixes.no_square_add_161 depends on axioms [propext, Quot.sound].
+SquareNineSuffixes.square_add_44 depends on axioms [propext, Classical.choice, Quot.sound].
+SquareNineSuffixes.square_add_224 depends on axioms [propext, Classical.choice, Quot.sound].
+
+Even1024.lean compiled with exit code 0, including the finite check.
+SquareNine1024.suffix_branch_impossible depends on axioms [propext, Classical.choice, Quot.sound].
+
+Python exact finite verification of the three-term classification checked all
+72819 parameter tuples with 1<=A,C<=3, 1<=B<=9, 1<=h<30, 0<=n<=2h.
+All 174 square values belong to n=h, B=2AC, Y=A*10^h+C.
+
+ThreeTermSquare.lean was checked in full with an appended axiom command.
+SquareNineThreeTerms.classify depends on axioms [propext, Classical.choice, Quot.sound].
+Exit code 0. All 29 finite certificates and the global assembly passed.
+
+The updated SuffixExclusions file also includes
+SquareNineSuffixes.even_lower_1024, axioms [propext, Quot.sound], and
+SquareNineSuffixes.odd_power_1124, axioms [propext, Classical.choice, Quot.sound].
+The complete updated file plus all five axiom checks compiled with exit code 0.
+
+SignedFiveModNine.lean and its complete_table theorem compiled with exit code 0.
+The theorem does not depend on any axioms.
+Independent Python convolution checked 3645 residue tuples and found minima
+10,16,18,16,18 for endpoint residues (1,1),(1,2),(1,7),(2,1),(7,1).

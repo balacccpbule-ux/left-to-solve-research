@@ -37,7 +37,7 @@ To bound d, map each root position to its evaluation vector in a rational basis 
 For r=7, dimension ≥4 would require at least 25 sums, so d≤3 and L≤96. For r=8, dimension ≥3 would require at least 26 sums, so d≤2 and L≤128. Both ranges lie inside the previously double-checked n<10^193 search. Reading the digit-sum-12 entries from its complete list and squaring verifies precisely the three stated roots.
 ## Digit sum 15
 
-The following argument bounds every nonstandard root with S=15 by n<10^385. Its finite classification uses the 385-digit exhaustive search as a separate computational input.
+The following argument bounds every nonstandard root with S=15 by n<10^385. The completed [385-digit exhaustive search](research-audit/new-search/run385-v3-verified.json) then gives exactly five nonstandard roots: 249, 348, 1149, 1761, and 10149. Consequently any exception above 375501 must have digit sum at least 18.
 
 Here C=24 and |E+E|≤32. If r≤6 the previous bound applies. If r≥7, the sum of squares of digits is at most 87: at r=7 the most concentrated partition is (9,1,1,1,1,1,1), and splitting units among additional positions only decreases the maximum. Thus the geometric-series column bound is strictly below 100 and H=1 still suffices. For r≤9 and r≥7 the dimension lemma above gives respectively d≤6,4,3, so the maximum exponents are at most 192,256,384. For r≥12 the 3k−4 theorem applies and the progression has length at most 33−r. A common difference ≥2 would force at least 2r−1 separate decimal blocks.
 
