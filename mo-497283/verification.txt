@@ -14,3 +14,13 @@ RunDP.card_KMatching_eq_subsetDP : propext, Classical.choice, Quot.sound
 Direct physical attacks versus row-state DP: all 512 subboards of 3 x 3.
 Band formula versus general DP: 961 row/column choices through 4 x 4.
 MO 497283: degree 6; coefficients [1, 39, 573, 4036, 14325, 24375, 15625]
+
+Q-drive strict modular build and subsequent axiom audits:
+Checking BoardDP
+'GridRooks.rook_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorridorRooks.core_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorridorRooks.matching_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorridorRooks.compatibleLeavesEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorridorRooks.partition_eq_closedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorridorRooks.rookPolynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+The corridor polynomial theorem formalizes the partial-bijection/private-leaf model. Its geometric identification and the arbitrary-band formula are written proofs in README.md.
