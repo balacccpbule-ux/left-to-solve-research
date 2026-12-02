@@ -1,5 +1,7 @@
 # When the trace bound fails for products of random projections
 
+[English research manuscript, second edition](projection-trace-bounds.pdf) · [Editable Typst source](projection-trace-bounds.typ)
+
 The [high-dimensional verification batch](high-dimension/README.md) gives additional Lean results, including a complete all-powers theorem for two projections, and records the proof status of the large-dimension limits.
 
 Let $v_1,\ldots,v_d$ be independent uniform unit vectors in $\mathbb R^d$ and let $A=(I-v_dv_d^T)\cdots(I-v_1v_1^T)$. For integer $s\ge1$, write $p_{d,s}=\Pr(\|A^s\|_F^2>\operatorname{tr}(A^s))$. Yaroslav Bulatov asked why simulations suggested that the reverse inequality becomes typical at large dimension or large power. This note treats large power at fixed dimension. [Original question](https://mathoverflow.net/questions/485413/trace-inequality-involving-random-projections) · [Left to Solve card](https://lefttosolve.com/p/mo-485413)
@@ -38,7 +40,7 @@ For any integrable angle density, the measure of $\cos(s\theta)<a$ tends to its 
 
 ## Evidence and reproduction
 
-The written probability proofs and the exact integral for the three-dimensional limit are in the [four-page Chinese manuscript](随机投影的高次幂.pdf). The [Typst source](随机投影的高次幂.typ) is included.
+The English manuscript gives the written probability proofs, the exact three-dimensional integral, and the scope of the formal verification in Section 8.
 
 Lean 4.33.1 checks the [general characteristic polynomial and rational witnesses](lean/ProjectionWitness.lean), the [angle construction](lean/Angle.lean), and the [negative-trace theorem for every integer power at least two](lean/TracePowers.lean). The [axiom audit](lean/verification.txt) lists the dependencies. The probability-limit proofs above are written arguments. To recheck the Lean files on Windows with Mathlib v4.33.1 installed, run the following command from this directory with your local paths.
 
