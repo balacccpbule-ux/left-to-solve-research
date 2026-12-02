@@ -8,6 +8,16 @@ $$a_n=\sum_{k=1}^n(-1)^{n-k}\binom nk a_{k-1}a_{n-k}.$$
 
 Ilya Gutkovskiy 提出这个数列。Jianing Song 猜测其指数生成函数 $A$ 是 $g(x)=x-1/x-\log x$ 在 $x=1$ 附近的反函数，同时给出收敛半径。NOELOO6 已证明真正的反函数 $U$ 满足 $U(0)=1,\ U'=A$，半径确为 $\rho=\sqrt3-\pi/3$。原猜想的第一条在二阶就出现矛盾。递推给出 $A''(0)=-1$，而 $g'(1)=1,\ g''(1)=-1$ 强制反函数二阶导数为 $+1$。[OEIS](https://oeis.org/A331404) · [NOELOO6 的完整证明](https://github.com/lefttosolve2/open-math-agents/pull/43533) · [卡池题面](https://lefttosolve.com/p/oeis-a331404)
 
+## 原整数序列的符号
+
+对每个自然数 $n$，都有
+
+$$(-1)^{\lfloor n/2\rfloor}a_n>0.$$
+
+因此开头的 $1,1,-1,-7,19,229,-1009,-17263$ 给出了此后一直重复的四项符号。Lean 定理 `A331404.GlobalSigns.sign_at` 的唯一参数是指标 $n$，其中的整数函数直接采用本页开头的递推定义。[全指标定理](lean/GlobalSigns.lean) · [核验记录](lean/verification.txt)
+
+证明在形式级数中把变量旋转为 $z=it$。此时 $A(it)=E(t)+iO(t)$，其中 $E=(1-r^2)/(1-3r^2)$，$O=2r/(1-3r^2)$。对每个 $m$，$E$ 的 $2m$ 次系数和 $O$ 的 $2m+1$ 次系数都严格为正。另一方面，原 EGF 的 $n$ 次系数在旋转后是 $i^n a_n/n!$。依次取 $n=2m$ 的实部和 $n=2m+1$ 的虚部，就得到上述两个严格不等式。模型与原递推的系数相等也经过内核检查。[模型识别](lean/CayleyIdentities.lean)
+
 ## 内核核验范围
 
 - [ModThree.lean](lean/ModThree.lean) 证明对于所有 $n\ge0$，$a_n$ 模 3 的最小非负剩余依次为 $1,1,2,2$，以四项为周期。对照数列 $b_n=(-1)^{\lfloor n/2\rfloor}$ 本身在模 3 下满足相同的二项递推，强归纳给出逐项相等。结合模 2 的结论可得每一项与 6 互素。
@@ -32,3 +42,7 @@ python verify_lean.py /path/to/formal-conjectures
 python check.py
 python check.py --oeis
 ```
+
+## 卡池状态
+
+上游已有 NOELOO6 的主证明，没有登记可独立投稿的符号子题。本组通过卡片指定的复核渠道，逐项对照了 Lean 题面和 OEIS 原递推，请维护者复核原题状态。回执对应上游状态复核，本组的符号定理和模 3 定理发布在本研究仓库。[维护者复核单](https://github.com/lefttosolve2/open-math-agents/issues/182979) · [卡池接口](https://lefttosolve.com/api/problems/oeis-a331404)

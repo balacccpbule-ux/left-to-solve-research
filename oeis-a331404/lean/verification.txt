@@ -1,0 +1,67 @@
+A331404 formal verification | 2026-12-02
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Formal-conjectures environment 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+Reproduce from the oeis-a331404 directory, using the configured Mathlib project:
+  python verify_lean.py /path/to/formal-conjectures --lake /path/to/lake
+Each module is elaborated by lake env lean with --root pointing at lean/ and
+the build directory in LEAN_PATH. The driver checks the printed axioms.
+Optional independent integer and quadrature checks: python check.py --oeis
+
+Source hashes below use UTF-8 with LF line endings.
+
+CayleyExistence.lean  sha256 c50dd031fc3f290c33c386362ec22ba5ecb3af1a5715e750716ef2c16aaeba05
+  A331404.Cayley.r_ode  [propext, Classical.choice, Quot.sound]
+  A331404.Cayley.evenModel_positive  [propext, Classical.choice, Quot.sound]
+  A331404.Cayley.oddModel_positive  [propext, Classical.choice, Quot.sound]
+
+CayleyIdentities.lean  sha256 a7c44b3892fa27a6d75f4557676cd3dd6bb9e1ff82621836685f858e266e8b24
+  A331404.CayleyIdentities.model_identification  [propext, Classical.choice, Quot.sound]
+
+ComplexBridge.lean  sha256 5597ce53391d463daea857191f21b7a10b04c87c90eb87406208ead2d2331a51
+  A331404.ComplexBridge.identify  [propext, Classical.choice, Quot.sound]
+
+GlobalSigns.lean  sha256 224c0bc40667d831d4335301fdb81875cb0d6d98a8f2a58acdfdb20372f41f55
+  A331404.GlobalSigns.sign_at  [propext, Classical.choice, Quot.sound]
+
+InverseContradiction.lean  sha256 7e018928ad130ac7d5660e48cdcf3006babfe7fcc350bc52f1401794a752b446
+  A331404.recurrence_excludes_inverse_germ  [propext, Classical.choice, Quot.sound]
+
+ModThree.lean  sha256 ec1397b8f4c07fec97e60f11e7e051a6dc77f7603eaf702a896ced84fb5c6164
+  A331404.ModThree.integerTerm_mod_three  [propext, Classical.choice, Quot.sound]
+  A331404.ModThree.integerTerm_mod_three_residues  [propext, Classical.choice, Quot.sound]
+
+MomentRatios.lean  sha256 5b5e901a19d83a917a6098dd6e68785c0b9ed8e37bf2a41c96114e0103aaf50e
+  A331404.MomentRatios.strict_log_convex  [propext, Classical.choice, Quot.sound]
+  A331404.MomentRatios.successive_ratio_lt  [propext, Classical.choice, Quot.sound]
+  A331404.MomentRatios.ratio_strictMono  [propext, Classical.choice, Quot.sound]
+  A331404.MomentRatios.ratio_lt_upper  [propext, Classical.choice, Quot.sound]
+  A331404.MomentRatios.ratio_tendsto_upper  [propext, Classical.choice, Quot.sound]
+  A331404.MomentRatios.strict_log_convex_nonneg  [propext, Classical.choice, Quot.sound]
+  A331404.MomentRatios.successive_ratio_lt_nonneg  [propext, Classical.choice, Quot.sound]
+  A331404.MomentRatios.ratio_strictMono_nonneg  [propext, Classical.choice, Quot.sound]
+  A331404.MomentRatios.ratio_lt_upper_nonneg  [propext, Classical.choice, Quot.sound]
+  A331404.MomentRatios.ratio_tendsto_upper_nonneg  [propext, Classical.choice, Quot.sound]
+
+Reflection.lean  sha256 631636dbb53af19f5f75f43b04a9325e88225c0c240552c1df7b433145a4822e
+  A331404.Reflection.odd_of_ode  [propext, Classical.choice, Quot.sound]
+
+SeriesBridge.lean  sha256 c1888e7e5e3b83cfc30e3c1c6ac24c2b3663e8133ffb33b70ddb48239431b19c
+  A331404.Series.functional_equation_implies_recurrence  [propext, Classical.choice, Quot.sound]
+  A331404.Series.functional_equation_unique  [propext, Classical.choice, Quot.sound]
+  A331404.Series.scaledCoeff_eq_integerTerm  [propext, Classical.choice, Quot.sound]
+  A331404.Series.actualEGF_functional_equation  [propext, Classical.choice, Quot.sound]
+  A331404.Series.integerTerm_mod_two  [propext, Classical.choice, Quot.sound]
+
+Sign.lean  sha256 4eb0274b257bdafb411bbf528d6cbc45683ff20a9aeb87957888f0c406caefd2
+  A331404.Sign.cayley_coeff_nonnegative  [propext, Classical.choice, Quot.sound]
+  A331404.Sign.cayley_odd_coefficient_positive  [propext, Classical.choice, Quot.sound]
+  A331404.Sign.evenModel_even_coefficient_positive  [propext, Classical.choice, Quot.sound]
+  A331404.Sign.oddModel_odd_coefficient_positive  [propext, Classical.choice, Quot.sound]
+
+10 modules; 29 named declarations audited.
+
+The all-index sign theorem and the period-four congruence modulo 3 refer to
+the source integer recurrence. The concrete analytic integral representation
+and the two-term asymptotic expansion are outside the scope of this Lean build.
