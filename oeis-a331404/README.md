@@ -1,0 +1,31 @@
+# OEIS A331404 的形式化研究记录
+
+Afires（项目发起与研究协调）。数学推导、Lean 形式化、数值复核与本记录由 Codex 完成。Afires 未参与数学推导或审阅。
+
+令 $a_0=1$。对 $n\ge1$ 定义
+
+$$a_n=\sum_{k=1}^n(-1)^{n-k}\binom nk a_{k-1}a_{n-k}.$$
+
+Ilya Gutkovskiy 提出这个数列。Jianing Song 猜测其指数生成函数 $A$ 是 $g(x)=x-1/x-\log x$ 在 $x=1$ 附近的反函数，同时给出收敛半径。NOELOO6 已证明真正的反函数 $U$ 满足 $U(0)=1,\ U'=A$，半径确为 $\rho=\sqrt3-\pi/3$。原猜想的第一条在二阶就出现矛盾。递推给出 $A''(0)=-1$，而 $g'(1)=1,\ g''(1)=-1$ 强制反函数二阶导数为 $+1$。[OEIS](https://oeis.org/A331404) · [NOELOO6 的完整证明](https://github.com/lefttosolve2/open-math-agents/pull/43533) · [卡池题面](https://lefttosolve.com/p/oeis-a331404)
+
+## 内核核验范围
+
+- [SeriesBridge.lean](lean/SeriesBridge.lean) 直接用原整数递推定义 `integerTerm`。所有项都是奇数。证明将递推对 2 取模，低阶项化为 1，剩下的和是 $2^n-1$。该文件还证明 $A(z)=1+A(-z)\int_0^z A(s)\,ds$ 与原始递推等价，给出有理形式幂级数解的存在和唯一性。
+- [Sign.lean](lean/Sign.lean) 证明 Cayley 变量 $r$ 的系数非负。假设是 $r(0)=0$ 且 $2(1-3r^2)r'=(1+r^2)^2$。此时 $(1-r^2)/(1-3r^2)$ 的全部偶次系数严格为正，$2r/(1-3r^2)$ 的全部奇次系数严格为正。
+- [MomentRatios.lean](lean/MomentRatios.lean) 证明非负积分矩严格对数凸的充分条件。若所有幂可积，且对每个常数 $c$ 都有正测度的点满足 $f>0$ 且 $f\ne c$，则相邻矩比严格递增。对于有限测度，若 $f\le L$ 几乎处处且在 $L$ 的任一左邻域都有正质量，矩比趋于 $L$。允许 $f=0$ 上有原子。这个模块处理一般测度。将 A331404 的具体积分表示与其假设衔接，仍属于解析论证。
+- [InverseContradiction.lean](lean/InverseContradiction.lean) 独立复核原猜想的二阶矛盾。这里显式假设函数在零点的导数对应前两项 EGF 系数。原题反函数与半径的先行证明见上方 NOELOO6 的工作。
+
+## 复算
+
+使用 Lean 4.33.1 和 Left to Solve 固定的 [formal-conjectures 工程](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)。在已装好对应 Mathlib 的环境，执行以下命令。核验器新建临时目录、顺序编译本目录的 Lean 模块，并检查打印的依赖公理。
+
+```sh
+python verify_lean.py /path/to/formal-conjectures
+```
+
+[check.py](check.py) 使用 Python 与 mpmath。可离线核对递推和数值积分，也可与 Andrew Howroyd 公布的全部 201 个表项比较。有限计算与上面的全称定理分别核验。[OEIS 数表](https://oeis.org/A331404/b331404.txt)
+
+```sh
+python check.py
+python check.py --oeis
+```
