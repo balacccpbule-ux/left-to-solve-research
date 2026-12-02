@@ -13,6 +13,8 @@ Ilya Gutkovskiy 提出这个数列。Jianing Song 猜测其指数生成函数 $A
 - [ModThree.lean](lean/ModThree.lean) 证明对于所有 $n\ge0$，$a_n$ 模 3 的最小非负剩余依次为 $1,1,2,2$，以四项为周期。对照数列 $b_n=(-1)^{\lfloor n/2\rfloor}$ 本身在模 3 下满足相同的二项递推，强归纳给出逐项相等。结合模 2 的结论可得每一项与 6 互素。
 - [SeriesBridge.lean](lean/SeriesBridge.lean) 直接用原整数递推定义 `integerTerm`。所有项都是奇数。证明将递推对 2 取模，低阶项化为 1，剩下的和是 $2^n-1$。该文件还证明 $A(z)=1+A(-z)\int_0^z A(s)\,ds$ 与原始递推等价，给出有理形式幂级数解的存在和唯一性。
 - [Sign.lean](lean/Sign.lean) 证明 Cayley 变量 $r$ 的系数非负。假设是 $r(0)=0$ 且 $2(1-3r^2)r'=(1+r^2)^2$。此时 $(1-r^2)/(1-3r^2)$ 的全部偶次系数严格为正，$2r/(1-3r^2)$ 的全部奇次系数严格为正。
+- [CayleyExistence.lean](lean/CayleyExistence.lean) 对 $2(1-3X^2)/(1+X^2)^2$ 的零常数项原函数作形式复合求逆，构造确实满足该方程的 $r$。[Reflection.lean](lean/Reflection.lean) 将非负性同时用于 $r(t)$ 与 $-r(-t)$，证明 $r(-t)=-r(t)$。
+- [ComplexBridge.lean](lean/ComplexBridge.lean) 证明旋转变量 $z=it$ 后，复系数形式积分方程的解唯一，并将其与原始整数递推的 EGF 对接。
 - [MomentRatios.lean](lean/MomentRatios.lean) 证明非负积分矩严格对数凸的充分条件。若所有幂可积，且对每个常数 $c$ 都有正测度的点满足 $f>0$ 且 $f\ne c$，则相邻矩比严格递增。对于有限测度，若 $f\le L$ 几乎处处且在 $L$ 的任一左邻域都有正质量，矩比趋于 $L$。允许 $f=0$ 上有原子。这个模块处理一般测度。将 A331404 的具体积分表示与其假设衔接，仍属于解析论证。
 - [InverseContradiction.lean](lean/InverseContradiction.lean) 独立复核原猜想的二阶矛盾。这里显式假设函数在零点的导数对应前两项 EGF 系数。原题反函数与半径的先行证明见上方 NOELOO6 的工作。
 
