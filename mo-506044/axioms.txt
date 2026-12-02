@@ -1,0 +1,4 @@
+'OMA.R_mo_506044_R3.complementScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_mo_506044_R3.complementMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_mo_506044_R3.admissible_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_mo_506044_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
