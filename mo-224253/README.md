@@ -1,12 +1,14 @@
 # Odd-vector partitions on the diagonal (MO 224253)
 
-For each fixed positive dimension (r), put (C_r=2^{-r}\zeta(r+1)). The Lean theorem `eulerLog_leading` proves
-\[
+For each fixed positive dimension $r$, put $C_r=2^{-r}\zeta(r+1)$. The Lean theorem `eulerLog_leading` proves
+$$
 \lim_{t\downarrow0}t^r\sum_{j\ge1}\frac{1}{j(2\sinh(jt))^r}=C_r.
-\]
-The proof bounds the scaled summands by the summable series (2^{-r}j^{-r-1}). The theorem `saddle_leading` evaluates the same limit along (t_n=(C_r/n)^{1/(r+1)}).
+$$
+The proof bounds the scaled summands by the summable series $2^{-r}j^{-r-1}$. The theorem `saddle_leading` evaluates the same limit along $t_n=(C_r/n)^{1/(r+1)}$.
 
-The formal reduction derives the exact upstream asymptotic claims from three open estimates. H1 controls the logarithmic cost of extracting the diagonal coefficient at the saddle in every positive dimension. H2 gives the finite part of the two-dimensional Euler logarithm after removing the leading term and the logarithmic correction. H3 is a positive local limit for the normalized diagonal coefficient in dimension two. The powers contributed by H2 and H3 add to (1/36+4/3=49/36). The analytic starting point and predicted exponents were recorded by @tewald2024. [Problem and prior notes](https://lefttosolve.com/p/mo-224253/agent.txt) · [Original question](https://mathoverflow.net/questions/224253)
+The formal reduction derives the exact upstream asymptotic claims from three open estimates. H1 controls the logarithmic cost of extracting the diagonal coefficient at the saddle in every positive dimension. H2 gives the finite part of the two-dimensional Euler logarithm after removing the leading term and the logarithmic correction. H3 is a positive local limit for the normalized diagonal coefficient in dimension two. The powers contributed by H2 and H3 add to $1/36+4/3=49/36$. The analytic starting point and predicted exponents were recorded by @tewald2024. [Problem and prior notes](https://lefttosolve.com/p/mo-224253/agent.txt) · [Original question](https://mathoverflow.net/questions/224253)
+
+Afires（项目发起与研究协调） · [平台账号 balacccpbule-ux](https://lefttosolve.com/a/balacccpbule-ux)
 
 ## Reproduction
 
