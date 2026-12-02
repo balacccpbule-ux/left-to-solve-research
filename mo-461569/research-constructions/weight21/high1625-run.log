@@ -1,0 +1,20 @@
+progress nodes >= 17825792
+progress nodes >= 30474240
+progress nodes >= 40894464
+progress nodes >= 52428800
+progress nodes >= 61997056
+progress nodes >= 72220672
+progress nodes >= 79757312
+progress nodes >= 86769664
+progress nodes >= 96534528
+progress nodes >= 105840640
+progress nodes >= 116391936
+progress nodes >= 126877696
+progress nodes >= 135266304
+progress nodes >= 143982592
+progress nodes >= 153878528
+progress nodes >= 164495360
+progress nodes >= 174718976
+weight=21 digits=1625 side=hi rmin=8 nodes=179791549 hits=0 seconds=189.907
+remaining histogram 0:4 1:4 2:15 3:822 4:2439 5:1638 6:89231098 7:330094 8:13 9:815 10:88901823 11:330896 12:818 13:3 14:5 15:659349 16:816 17:3 18:2 19:330079 20:813 21:0
+free histogram 0:89895357 1:89563643 2:330914 3:1632 4:3

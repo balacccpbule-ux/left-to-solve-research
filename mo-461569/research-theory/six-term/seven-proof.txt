@@ -1,0 +1,130 @@
+Seven-term signed-polynomial exclusion
+2026-12-02
+
+Theorem. If an integer polynomial P has at most seven nonzero terms, the
+coefficients of P² are nonnegative, and their total decimal weight is nine,
+then all coefficients of P have the same sign.
+
+The <=6 case is in proof.txt. For seven terms, remove the lowest power and
+change the overall sign so the constant coefficient is positive. Continuity
+and positivity of P² on the positive real axis make the leading coefficient
+positive too. The next-to-lowest and next-to-highest coefficients of P are
+positive because their endpoint cross products each occur alone. Only
+indices 2,3,4 can be negative. Up to reversal the nonempty negative sets are
+{2}, {3}, {2,3}, {2,4}, {2,3,4}, with indices starting at zero.
+
+Complete enumeration through exact collision subspaces
+
+Write the seven exponents as e0=0<e1<...<e6. Let positive variables
+g1,...,g6 be their successive differences. Every one of the 28 unordered
+pair sums ei+ej is an integer linear form in these gaps: coordinate gr
+has coefficient [i>=r]+[j>=r]. The linear forms are exactly FORMS in
+seven_collision_search.py.
+
+A state consists of a rational row space L of collision equations between
+these forms. The implementation stores its unique reduced row-echelon
+representation as primitive integer rows with positive leading coefficient.
+It computes equivalence classes of pair sums modulo L by exact elimination.
+The following rules exhaust all possible supports of a valid polynomial.
+
+1. A class having only negative signed products is strictly negative. It
+must merge with some class containing a positive product. Select any such
+negative class and branch over every positive-containing class, adding
+the corresponding equality equation.
+2. Once every class contains a positive product, record its grouping as a
+candidate if there are at most nine classes consisting entirely of positive
+products. Keep branching over all distinct classes that may become equal,
+because additional coincidences could reduce the necessary weight.
+3. A nonzero collision row with coefficients all >=0 or all <=0 cannot
+vanish at positive gaps and is rejected. More general joint infeasibility
+is decided by exact Fourier-Motzkin elimination. A rank-six state forces
+all gaps to zero and is rejected. Every remaining child increases rank.
+
+For completeness, take the gap vector of any valid polynomial. At a pure
+negative class in a state that contains this vector, one of the branches
+in rule 1 is an equality satisfied by the vector. Once rule 1 no longer
+applies, any additional actual pair-sum equality is among the branches of
+rule 2. Following these equalities reaches a state whose grouping equals
+the actual grouping. It has rank at most five and at most nine forced
+positive classes, so it is recorded. The finite tree therefore includes
+every possible valid support, with no bounded-exponent assumption.
+
+Exact positivity feasibility
+
+If a primitive echelon row has pivot p>0 in coordinate i and free entries
+a_j, it expresses gi=-sum(a_j*gj)/p. Existence of strictly positive gaps
+is equivalent, by homogeneity and scaling, to gi>=1 for all i. The input
+inequalities for the free coordinates are therefore
+  gj>=1,             -sum(a_j*gj)>=p.
+They have integer coefficients and positive right sides. Fourier-Motzkin
+eliminates a variable by pairing each positive coefficient with every
+negative coefficient and retaining inequalities that omit the variable.
+Positive integer combinations preserve the inequalities exactly. Constant
+inequalities 0>=b with b>0 certify infeasibility. Only common positive gcd
+division and deletion of weaker identical-left-side inequalities are used.
+The process uses no floating-point solver or tolerance.
+
+Results of the complete collision search
+
+ Negative set     feasible states     candidate modes
+ {2}                    72                  7
+ {3}                   225                  8
+ {2,3}                   3                  0
+ {2,4}                  19                  1
+ {2,3,4}                 5                  0
+
+There are 324 states and 16 candidate modes. All candidate states have
+rank five. Their primitive positive kernel gives a unique exponent support
+up to scaling; all of these supports lie between zero and eight.
+
+For negative set {2}, the supports are
+  0,1,2,3,4,5,8       0,1,2,3,4,5,6       0,1,2,3,4,5,7
+  0,1,2,3,4,6,8       0,1,2,3,4,6,7       0,1,2,3,5,6,7
+  0,2,4,5,6,7,8.
+For {3}, they are
+  0,1,2,4,5,6,7       0,1,2,3,4,6,7       0,1,2,3,4,5,6
+  0,1,2,3,4,5,7       0,1,2,3,5,6,7       0,1,3,4,5,6,7
+  0,2,3,4,5,6,7       0,2,3,4,5,6,8.
+For {2,4}, the only support is 0,1,2,3,4,5,6.
+
+Modulo-nine exclusion
+
+The endpoint square weights can only be (1,1),(1,4),(4,1), since the
+two adjacent endpoint cross products already contribute at least one each.
+As in the six-term proof, this leaves endpoint root residues
+(1,1),(1,2),(1,7),(2,1),(7,1). The other five magnitudes are arbitrary
+residues in 0,...,8. A pure-positive coefficient class uses its least
+positive residue representative, while a mixed class uses its least
+nonnegative representative. These are lower bounds for decimal weight.
+
+check_seven_mod9.py first tests the four distinct endpoint output groups.
+Residues exceeding weight nine there are immediately impossible. It then
+checks all 524880 remaining tuples for the sixteen support modes. None
+has lower weight at most nine. A separate full integer-array computation
+gave minima at least sixteen in every mode; the direct exclusion checker
+needs only the zero-survivor result and the standard Python library.
+
+Independent support cross-check
+
+check_seven_bounded.cpp enumerates every seven-point support containing
+zero in [0,32], totaling 906192 supports. It uses fixed-array pair-sum
+groups and direct sign tests, without echelon forms or cone feasibility.
+For every negative-set representative it gives exactly the same candidate
+partitions as the complete collision search. This bounded calculation
+cross-checks the grouping implementation. Exhaustiveness for arbitrary
+exponents follows from the collision-tree argument above.
+
+Reproduction
+
+  python seven_collision_search.py --mask 4 --limit 0
+  python seven_collision_search.py --mask 8 --limit 0
+  python seven_collision_search.py --mask 12 --limit 0
+  python seven_collision_search.py --mask 20 --limit 0
+  python seven_collision_search.py --mask 28 --limit 0
+  g++ -std=c++17 -O3 check_seven_bounded.cpp -o check_seven_bounded
+  ./check_seven_bounded .
+  python check_seven_mod9.py
+
+The JSON files retain every candidate grouping and its exact collision
+basis. This is an exact finite computation supporting a written proof.
+It has not been formalized as a complete Lean theorem.

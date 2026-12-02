@@ -1,0 +1,104 @@
+Six-term signed-polynomial exclusion
+2026-12-02
+
+Theorem. Suppose an integer polynomial P has at most six nonzero terms,
+P² has only nonnegative coefficients, and the sum of the decimal weights
+of its coefficients is nine. Then P has coefficients of one sign.
+
+Remove the smallest power of X and change the overall sign so P(0)>0.
+The leading coefficient is positive: if negative, the continuous polynomial
+has a positive root, whereas a nonzero polynomial with nonnegative
+coefficients cannot vanish at a positive argument. The second and the
+penultimate coefficients are positive because their cross products with the
+corresponding endpoint each occur alone in P². The cases with <=5 terms
+are treated in signed-five-proof.txt. For six terms only the third and
+fourth signs are undetermined. Reversal identifies the two one-negative
+cases, so the remaining sign patterns are ++-+++ and ++--++.
+
+Let the exponents be 0=e0<e1<...<e5. If the third coefficient is negative,
+the negative coefficient at e2 can be offset only by the square at 2e1.
+Thus e2=2e1. With the fourth coefficient also negative, the analogous
+last negative coefficient requires e3+e5=2e4. These conditions account
+for the reduced support loops in both implementations.
+
+Why max exponent 80 is enough
+
+Fix a realizable equality pattern and the strict order of the 21 pair sums
+ei+ej, i<=j. Work in R^5 with e0 fixed to zero. Use the equalities between
+equal pair sums, and the weak inequalities corresponding to the strict
+pair-sum order and 0<=e1<=...<=e5. Their solution set K is a rational
+polyhedral cone. It is pointed, because every coordinate is nonnegative.
+The original realization satisfies every non-identically-zero ordering
+inequality strictly, so it lies in the relative interior of K. In particular
+none of the intended strict inequalities vanishes identically on K.
+
+Let d=dim(K), so d<=5. Each extreme ray has a nonzero direction determined
+by four independent homogeneous active equations. The normal rows have
+the form (ei-ek)+(ej-el), with some summands possibly zero, or a single
+incidence row from the coordinate-order inequalities. A square minor of
+a matrix of incidence rows is 0,1 or -1. By expanding each sum row, every
+4x4 minor of these active normals therefore has absolute value <=2^4=16.
+Cofactors give a nonzero integer generator of the ray with each coordinate
+between zero and 16. Division by their gcd preserves this bound.
+
+Choose d linearly independent extreme rays of K and their bounded integer
+generators v1,...,vd. Their sum v has all coordinates <=16d<=80. It lies
+in the relative interior: if an ordering functional that is nonnegative
+on K vanishes at v, it vanishes on every chosen ray and hence on their
+linear span, span(K); it would therefore vanish identically on K, contrary
+to the intended strict inequality. Consequently v preserves all equalities
+and all strict pair-sum and support orders. It gives the required integer
+support representative with e5<=80. This argument handles cones of lower
+dimension using their linear span; they still have extreme rays cut out
+by four independent active normals in the five-dimensional ambient space.
+
+Finite exclusion
+
+For each support representative, collect the contributions at each common
+pair sum. A group containing only negative contributions makes P² invalid.
+A group containing only positive contributions is strictly positive and
+costs at least one digit-weight unit. Reject supports with >9 such groups.
+
+The single-negative case has 770640 support representatives. Only four
+pair-sum equality patterns survive these necessary conditions, with examples
+
+  0,2,4,5,6,7
+  0,1,2,3,5,6
+  0,1,2,3,4,6
+  0,1,2,3,4,5.
+
+The double-negative case has 19760 representatives and no surviving pattern.
+For the four single-negative patterns, evaluate the square coefficient
+residues modulo nine. A forced-positive group uses the least positive
+representative (zero residue contributes nine); a mixed group uses the
+least nonnegative representative, allowing its coefficient to vanish.
+
+The endpoint square weights can be only (1,1),(1,4),(4,1): the two endpoint
+cross products are forced positive as well, so any endpoint weight >=7
+or two weights of 4 already exceed nine. Weight-one squares have roots
+that are powers of ten, residue one modulo nine. Weight-four squares have
+root residue two or seven. Thus the only endpoint residue pairs are
+(1,1),(1,2),(1,7),(2,1),(7,1). The other four magnitudes vary over 0,...,8.
+The minimum lower weights, in this endpoint order, are respectively
+
+  support 0,2,4,5,6,7        25,27,27,25,25
+  support 0,1,2,3,5,6        18,27,25,27,25
+  support 0,1,2,3,4,6        18,19,22,22,19
+  support 0,1,2,3,4,5        16,18,18,18,19.
+
+Every entry exceeds nine, excluding all remaining patterns.
+
+Reproduction
+
+The C++ program enumerate_patterns.cpp uses fixed arrays and bit-mask
+partitions. The Python program check_six_terms.py independently groups
+pair contributions with dictionaries and signed convolution, checks that
+its equality patterns match the C++ JSON files, then recomputes all residue
+tables. Both use exact integer arithmetic.
+
+  g++ -std=c++17 -O3 enumerate_patterns.cpp -o enumerate_patterns
+  ./enumerate_patterns .
+  python check_six_terms.py --bound 80
+
+This theorem concerns signed polynomial coefficients; applying it to a
+decimal-root construction requires the separate field-to-polynomial argument.

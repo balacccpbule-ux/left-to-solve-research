@@ -1,0 +1,11 @@
+{
+  "target_digits": 385,
+  "digit_sum_cap": 4,
+  "threads": 6,
+  "maximum_surviving_depth": 160,
+  "target_survives": false,
+  "explicit_states_visited": 8568,
+  "zero_budget_branches": 4072,
+  "exact_interval_tests": 37410,
+  "elapsed_seconds": 0.0228243
+}

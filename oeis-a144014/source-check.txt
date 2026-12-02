@@ -1,0 +1,30 @@
+Source check performed on 2026-12-02
+
+OEIS A144014 gives the leading asymptotic as Vaclav Kotesovec's 2014
+conjecture. The current public desk brief includes @minimumnz's detailed
+analytic argument and an Arb enclosure certificate, both dated
+2026-11-29T21:45. That text already supplies the unique-dominant-singularity
+argument, a local cubic-root expansion, the leading constant, and the first
+relative correction -5/(36n). It also reports a radius enclosure with error
+less than 4.3e-21. The present analytic-proof.txt credits that prior route
+and independently expands the boundary-continuation details.
+
+Exact full-formula searches for A144014 returned the OEIS entry and the
+public desk route; this check did not locate a separate journal paper
+proving this particular sequence's asymptotic. The analytic tools are
+standard primary-source results from Flajolet and Odlyzko (1990) and
+Flajolet and Sedgewick (2009).
+
+The refinement in analytic-proof.txt includes two further orders, with exact
+rational symbolic computations reproduced by check_expansion.py. It is a
+written analytic verification and refinement; complete Lean verification
+is pending. Numerical radius verification is a separate certificate.
+
+https://oeis.org/A144014
+https://lefttosolve.com/p/oeis-a144014/agent.txt
+https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf
+https://ac.cs.princeton.edu/home/
+
+The downloaded sequence table oeis-b144014.txt is the public OEIS b-file.
+Its source is https://oeis.org/A144014/b144014.txt and it is used for
+numerical consistency checks, not as an input to the analytic proof.

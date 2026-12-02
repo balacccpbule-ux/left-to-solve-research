@@ -1,0 +1,46 @@
+Related-card check for the general p,q theorem
+2026-12-02
+
+The local catalogue files checked were
+  .oma/upstream-oma/data/extra2.json
+  .oma/upstream-oma/data/extra3.json.gz.
+The first contains 22661 rows; the second contains 35608 MathOverflow rows.
+
+The directly matching asymptotic-conjecture card identified in this family
+is A144014, p=4,q=1. Its complete public main-proof route is already in
+the desk notes, as explained in source-check.txt.
+
+A258969 is p=3,q=0. Its card's target is the identification with the
+tree-avoidance sequence A227250, which requires additional combinatorics.
+The public desk says it was solved by @darylmartis, PR45758. The known
+A258969 asymptotic agrees with the general theorem and the exact radius
+r=(pi/sqrt(3)-log(2))/3.
+https://lefttosolve.com/p/oeis-a258969/agent.txt
+https://github.com/lefttosolve2/open-math-agents/pull/45758
+https://oeis.org/A258969
+https://oeis.org/A227250
+
+A144013 is p=3,q=1. Its OEIS entry already gives the main asymptotic
+a_n~n^n exp(-n)r^(-n-1), r=0.69974580613381637... . The prefactor in
+the uniform formula reduces to one in this case. It was not a matching
+pending conjecture row in the local catalogue search.
+https://oeis.org/A144013
+
+A144012 is p=2,q=1. Its current OEIS text states a_n/n!~r^(n+2),
+with r=0.8975796698530497... named as the convergence radius. The
+pole calculation instead gives r^(-n-2). Thus the displayed OEIS power
+has the sign reversed relative to the stated radius convention. This
+entry was not a matching pending conjecture row in the checked catalogue.
+The local proof is a useful consistency check for the formula transcription.
+https://oeis.org/A144012
+
+The autonomous family q=0 includes A000831, A258969, A258970,
+A258971, and A258994 as cross-referenced in OEIS. Their leading behavior
+belongs to the familiar autonomous differential-equation family, and
+individual OEIS entries already record asymptotic formulas. The general
+derivation here supplies uniform correction formulas and boundary checks.
+
+No additional directly matching unsolved card was identified in these local
+catalogues. The generalized theorem is recorded as a mathematical extension
+of the credited single-card method; closing another card also requires
+checking its precise statement, source status, and numerical radius bounds.

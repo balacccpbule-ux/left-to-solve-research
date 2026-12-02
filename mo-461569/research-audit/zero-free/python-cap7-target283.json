@@ -1,0 +1,9 @@
+{
+  "target_digits": 283,
+  "digit_sum_cap": 7,
+  "workers": 6,
+  "explicit_states_visited": 8628160,
+  "zero_budget_branches": 4087821,
+  "surviving_target_states": 0,
+  "elapsed_seconds": 50.42728690000149
+}

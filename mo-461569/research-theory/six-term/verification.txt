@@ -1,0 +1,18 @@
+2026-12-02, exact arithmetic.
+C++ enumerate_patterns found 770640 single-negative supports and 4 viable patterns;
+19760 double-negative supports and no viable patterns.
+Python check_six_terms.py --bound 80 independently reproduced both counts,
+all surviving equality partitions, and all five-endpoint residue minima.
+Every minimum is greater than nine.
+
+Seven-term update, 2026-12-02.
+All five exact collision searches were rerun without a node limit. Results:
+mask4 72 states/7 modes, mask8 225/8, mask12 3/0, mask20 19/1, mask28 5/0.
+Every search completed with an empty pending list. All states and bases are in JSON.
+Independent C++ enumeration of all 906192 supports in [0,32] reproduced
+exactly the same necessary grouping patterns in every sign case.
+Standard-library Python checked 524880 edge-compatible modulo-nine tuples;
+all sixteen modes had zero survivors. Optional NumPy int64 full-minima
+calculation independently found every total at least 16.
+The seven-term result is a written argument with exact finite computation;
+it is not a complete Lean formalization.

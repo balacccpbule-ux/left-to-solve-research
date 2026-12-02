@@ -33,8 +33,25 @@ Lean 检查使用 Lean 4.33.1 及对应的 Mathlib。在配置好该版本 Mathl
 - 全部至多七个非零数字的平方根，已由稀疏界和 385 位计算共同分类。[书面证明](mo-461569/平方数题-稀疏平方根与进位证明.txt) · [短间距推广](mo-461569/research-audit/多个短间距推广.txt)
 - [至多四个数字游程的完整分类](mo-461569/signed-run-bound.md)允许任意长的相同数字串，并用到[五项有符号多项式引理](mo-461569/research-theory/signed-five-proof.txt)。
 - [三项平方等式](mo-461569/research-theory/three-term-square-proof.txt)给出了最高项为平方时的一个全指数分类。[完整 Lean 证明](mo-461569/research-theory/ThreeTermSquare.lean) · [末尾分支引理](mo-461569/research-theory/SuffixExclusions.lean) · [内核审计记录](mo-461569/research-theory/verification-log.txt)
+
+### 任意位数的完整子类
+
+| 根的条件 | 全部解或范围 | 可复核材料 |
+|---|---|---|
+| 数位和等于 18 | 549 乘以任意非负整数次幂的 10 | [证明及复跑](mo-461569/research-constructions/weight18/方法与复算.txt) |
+| 数位和等于 21 | 375501 乘以任意非负整数次幂的 10 | [证明及复跑](mo-461569/research-constructions/weight21/方法与复算.txt) |
+| 根里没有 0 | 22 个解，最大 14499 | [完整分类](mo-461569/research-audit/zero-free/零自由根完整分类.txt) |
+| 根里至多一个 0，且末位非零 | 30 个解，最大 375501 | [完整分类](mo-461569/research-audit/one-zero/至多一个零的完整分类.txt) |
+| 根的数字均不超过 3 | 去尾零后，只有三幂标准族与 321 | [逐列证明](mo-461569/research-constructions/digits_at_most_three.txt) |
+
+新的非标准根若存在，去末尾零后必超过 385 位、数位和至少 24，且至少有两个数字 0。上述完整子类由书面证明与精确整数计算支持。
 ## 只含 2、3、6 的整数
 
 OEIS A394227 收集能被各位数字之积整除、且仅含 2、3、6 的正整数。这里给出一个 33 位实例 322236222362262362223323262222336，证明对所有 B ≤ 10^19 均有大于 B 的实例。OEIS 的既有数表也已蕴含这个有限结论。序列的无穷性仍然开放。[Lean 证明](proofs/oeis-a394227.R1.H1.lean) · [既有数表](https://oeis.org/A394227/b394227.txt)
 
 该 Lean 文件使用 Left to Solve 的 OMAReductions.R_oeis_a394227_R1 模块。[上游归约](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a394227.R1.lean)
+
+
+## A144014 的渐近式
+
+对于 A′=1+xA⁴、A(0)=1，已有公开研究笔记给出主渐近式。此处独立核验其解析细节，推导更高阶修正并提供 30 位小数的严格半径包围。[解析证明与归属](oeis-a144014/analytic-proof.txt) · [仅用整数的半径证书](oeis-a144014/radius-certificate.md) · [推广至 A′=1+x^qA^p](oeis-a144014/general-pq-theorem.txt)
