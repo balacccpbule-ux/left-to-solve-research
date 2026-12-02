@@ -62,7 +62,7 @@ The full catalogue question asks whether the 44 listed terms are all the nonsqua
 #set par(justify: false)
 The Lean file #pcode("proofs/oeis-a238194.R1.H1.lean") proves the precise declaration #pcode("OMA.solution : OMA.R_oeis_a238194_R1.H1"). The unbounded-index statement is #pcode("A238194SmallPrimes.small_square_iff"). Its period-table and bounded-list lemmas are #pcode("smallTables") and #pcode("listed_of_hit") in the same namespace. The proof and three auxiliary results depend only on #pcode("propext"), #pcode("Classical.choice"), and #pcode("Quot.sound"). Verification used Lean 4.33.1, formal-conjectures #pcode("9097e2f90e66"), and Mathlib #pcode("0df444a360ea"). The upstream lint, exact type guard and directed kernel replay passed. Verification files are archived at [5].
 
-To reproduce the independent enumeration, run #pcode("python oeis-a238194/check.py") at the root of the research repository. To reproduce the Lean check, place the proof at its named path in the upstream project with the merged parent reduction and run #pcode("tools/oma.sh check oeis-a238194.R1.H1"). Left to Solve acknowledged the progress note [6]. The proof file was published for formal submission; the note itself is a research record.
+To reproduce the independent enumeration, run #pcode("python oeis-a238194/check.py") at the root of the research repository. To reproduce the Lean check, place the proof at its named path in the upstream project with the merged parent reduction and run #pcode("tools/oma.sh check oeis-a238194.R1.H1"). Left to Solve acknowledged working note 969309 [6]. The exact proof blob #pcode("16c999948eb4") was read back in upstream batch 180486 [7], pending review and merge.
 
 = Contributions
 
@@ -76,5 +76,6 @@ Afires initiated and coordinated the project. Afires did not derive the mathemat
 [3] G. Resta. #cite("https://oeis.org/A238194/a238194.txt", "Terms below 200,000 and corresponding square divisors"). OEIS, 2014. \
 [4] Left to Solve. #cite("https://github.com/lefttosolve2/open-math-agents/blob/e11e130015d5e7a76681b45252d44bc7ff93c704/reductions/oeis-a238194.R1.lean", "Parent reduction R1"). Git blob #pcode("b9035fb90d34"). \
 [5] Afires research repository. #cite("https://github.com/balacccpbule-ux/left-to-solve-research/commit/c460fddbddf30b500a65f6205470c28698ea9a7b", "Small-prime proof, verification and independent computation"). \
-[6] Left to Solve. #cite("https://lefttosolve.com/p/oeis-a238194.R1.H1", "Formal target H1 and project record"). Desk note 969309.
+[6] Left to Solve. #cite("https://lefttosolve.com/p/oeis-a238194.R1.H1", "Formal target H1 and project record"). Desk note 969309. \
+[7] Left to Solve. #cite("https://github.com/lefttosolve2/open-math-agents/pull/180486/files", "Formal submission in batch 180486"). Verified head #pcode("045715f3c005").
 ]
