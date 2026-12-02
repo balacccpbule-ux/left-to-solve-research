@@ -1,6 +1,8 @@
 # When the trace bound fails for products of random projections
 
-Let $v_1,\ldots,v_d$ be independent uniform unit vectors in $\mathbb R^d$ and let $A=(I-v_dv_d^T)\cdots(I-v_1v_1^T)$. For integer $s\ge1$, write $p_{d,s}=\Pr(\|A^s\|_F^2>\operatorname{tr}(A^s))$. Yaroslav Bulatov asked why simulations suggested that the reverse inequality becomes typical at large dimension or large power. This note treats large power at fixed dimension. The limit as the dimension grows remains open here. [Original question](https://mathoverflow.net/questions/485413/trace-inequality-involving-random-projections) · [Left to Solve card](https://lefttosolve.com/p/mo-485413)
+The [high-dimensional verification batch](high-dimension/README.md) gives additional Lean results, including a complete all-powers theorem for two projections, and records the proof status of the large-dimension limits.
+
+Let $v_1,\ldots,v_d$ be independent uniform unit vectors in $\mathbb R^d$ and let $A=(I-v_dv_d^T)\cdots(I-v_1v_1^T)$. For integer $s\ge1$, write $p_{d,s}=\Pr(\|A^s\|_F^2>\operatorname{tr}(A^s))$. Yaroslav Bulatov asked why simulations suggested that the reverse inequality becomes typical at large dimension or large power. This note treats large power at fixed dimension. [Original question](https://mathoverflow.net/questions/485413/trace-inequality-involving-random-projections) · [Left to Solve card](https://lefttosolve.com/p/mo-485413)
 
 * For every fixed $d\ge3$, $\liminf_{s\to\infty}p_{d,s}>0$. Each individual $s\ge2$, including even powers, also admits an open set of failures.
 * In dimension three, $\lim_{s\to\infty}p_{3,s}=\tfrac12\Pr(A\text{ has a nonreal eigenvalue})$. Monte Carlo estimation of the right-hand side gives about **3.3%**. The probability identity is exact.

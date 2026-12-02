@@ -1,0 +1,124 @@
+{
+  "model": "original d-factor real uniform-sphere projection product",
+  "diagnostic_only": true,
+  "seed": 485413,
+  "batch": 16,
+  "predicted_variance": 0.029541233079910575,
+  "predicted_standard_deviation": 0.17187563259493935,
+  "rank_one_direct_product_max_error": 1.1102230246251565e-16,
+  "spherical_fourth_moment_check": {
+    "dimension": 5,
+    "samples": 30000,
+    "exact_fourth_moment": 0.8173160173160173,
+    "sample_fourth_moment": 0.8287010460674019,
+    "sample_standard_error": 0.01064229522718546
+  },
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "version": "2025.0-Product"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "version": null
+    }
+  ],
+  "results": [
+    {
+      "dimension": 24,
+      "samples": 2000,
+      "seconds": 0.06802840000091237,
+      "mean_standardized": 0.004630440588929993,
+      "variance_standardized": 0.8589330310063799,
+      "raw_variance": 0.025373940868993528,
+      "failure_probability": 0.5025,
+      "failure_standard_error": 0.01118020013237688,
+      "ks_distance_to_standard_normal": 0.025474332816064232,
+      "skewness": 0.039289886451040416,
+      "excess_kurtosis": -0.1020763924025263,
+      "standardized_quantiles_025_25_50_75_975": [
+        -1.719387187657607,
+        -0.6030168705473961,
+        -0.00585945766286332,
+        0.6241132374305673,
+        1.8541280316362445
+      ],
+      "mean_trace": 8.647682491975505,
+      "mean_frobenius_squared": 8.646886632070089,
+      "exact_expected_trace_and_frobenius_squared": 8.641905342852542
+    },
+    {
+      "dimension": 48,
+      "samples": 2000,
+      "seconds": 0.31901769999967655,
+      "mean_standardized": -0.02029223045252791,
+      "variance_standardized": 0.9313078026790502,
+      "raw_variance": 0.02751198086808119,
+      "failure_probability": 0.5255,
+      "failure_standard_error": 0.011165790388503627,
+      "ks_distance_to_standard_normal": 0.029076440840478446,
+      "skewness": 0.1740786705956165,
+      "excess_kurtosis": 0.05098092205844473,
+      "standardized_quantiles_025_25_50_75_975": [
+        -1.8466372527441095,
+        -0.6734919124130992,
+        -0.06119398961019925,
+        0.6216391779901578,
+        1.9532119037648101
+      ],
+      "mean_trace": 17.480494609063236,
+      "mean_frobenius_squared": 17.48398234900903,
+      "exact_expected_trace_and_frobenius_squared": 17.47265992727205
+    },
+    {
+      "dimension": 96,
+      "samples": 2000,
+      "seconds": 4.580333800000517,
+      "mean_standardized": 0.016411551734295364,
+      "variance_standardized": 0.9545015075111318,
+      "raw_variance": 0.028197151508512364,
+      "failure_probability": 0.4955,
+      "failure_standard_error": 0.011179887074563856,
+      "ks_distance_to_standard_normal": 0.018491622817903786,
+      "skewness": 0.041301184786900376,
+      "excess_kurtosis": -0.09005197755620964,
+      "standardized_quantiles_025_25_50_75_975": [
+        -1.8913823051298362,
+        -0.6191851351867633,
+        0.008287613480112897,
+        0.6686304465584747,
+        1.9632720375065849
+      ],
+      "mean_trace": 35.141829606119266,
+      "mean_frobenius_squared": 35.13900886028306,
+      "exact_expected_trace_and_frobenius_squared": 35.13168409983776
+    },
+    {
+      "dimension": 160,
+      "samples": 2000,
+      "seconds": 21.9173501999976,
+      "mean_standardized": -0.03916985748647385,
+      "variance_standardized": 0.981514588170662,
+      "raw_variance": 0.028995151220481966,
+      "failure_probability": 0.504,
+      "failure_standard_error": 0.011179982110898032,
+      "ks_distance_to_standard_normal": 0.021874162471906544,
+      "skewness": -0.06427181971940323,
+      "excess_kurtosis": 0.13318964285811496,
+      "standardized_quantiles_025_25_50_75_975": [
+        -1.9496774279006088,
+        -0.6997562710376422,
+        -0.011527741695945979,
+        0.6573998319954057,
+        1.8593798553316927
+      ],
+      "mean_trace": 58.66512217825779,
+      "mean_frobenius_squared": 58.67185452229194,
+      "exact_expected_trace_and_frobenius_squared": 58.67629035497608
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+Q-drive clean kernel run | 2026-12-02 | exit 0
+Seven independent source modules compiled in dependency order, from an empty output directory.
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Commutator.lean
+'MO485413.HighDimension.commutator_gap_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.commutator_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.commutator_gap_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.commutator_gap_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.power_difference_sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.overlap_power_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.rpow_difference_sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.overlap_rpow_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwoProjections.lean
+'MO485413.HighDimension.compressed_projection_positive_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MO485413.HighDimension.positive_contraction_trace_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.product_power_frobenius_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.two_projections_power_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.two_projections_first_power_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RankOnePowers.lean
+'MO485413.RankOnePowers.mixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.RankOnePowers.trace_power_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.RankOnePowers.gram_power_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceIncrement.lean
+'MO485413.TraceIncrement.defect_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.TraceIncrement.trace_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.TraceIncrement.H_square_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SphericalVariance.lean
+'MO485413.SphericalVariance.spherical_quadratic_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MomentFlow.lean
+'MO485413.MomentFlow.linear_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.MomentFlow.explicit_isFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.MomentFlow.solution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.MomentFlow.conditional_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.MomentFlow.bracket_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MomentStability.lean
+'MO485413.HighDimension.triangular_weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.triangular_euler_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.triangular_euler_zero_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO485413.HighDimension.triangular_euler_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 7 modules and 29 axiom reports.
+
+Source digests and audited declarations
+Commutator.lean  sha256=8fe4de0956453ae3f83e149e8682b0155eea7ec436610ca482c392064bf2e369
+  audited: commutator_gap_twice, commutator_gap_identity, commutator_gap_nonnegative, commutator_gap_zero_iff, power_difference_sq_lower, overlap_power_jensen, rpow_difference_sq_lower, overlap_rpow_jensen
+MomentFlow.lean  sha256=23324e3de93a528767dae2c2b76775260769f1a43baadbc4a2a9abea8116477b
+  audited: linear_unique, explicit_isFlow, solution_unique, conditional_endpoint, bracket_integral
+MomentStability.lean  sha256=963ae7cfa278b330b496f14d9af5b8534be8becd332827261d9b7d24c061dd1a
+  audited: triangular_weight_sum, triangular_euler_stability, triangular_euler_zero_initial, triangular_euler_uniform
+RankOnePowers.lean  sha256=b5eb7c46601bdd9ebc9430caf479fcfe81702ac9b78b6d40fa2dc28aa21a774b
+  audited: mixed_eq, trace_power_update, gram_power_update
+SphericalVariance.lean  sha256=9d5fef6e7e24b3af8ddb9b6999ff61c02852504861acef02d0fc65588154fc37
+  audited: spherical_quadratic_variance
+TraceIncrement.lean  sha256=4251e80b975a9ffbe932502ebee4ce4e03e6618973586a1362a2eb72c0b8fa85
+  audited: defect_increment, trace_increment, H_square_trace
+TwoProjections.lean  sha256=9e0770f8843ee29e14c240189994b2157eb1cd336f39b9326e629e905c3afab8
+  audited: compressed_projection_positive_contraction, positive_contraction_trace_antitone, product_power_frobenius_trace, two_projections_power_upper, two_projections_first_power_equality
