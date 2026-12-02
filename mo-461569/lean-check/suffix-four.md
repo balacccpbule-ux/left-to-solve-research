@@ -1,5 +1,7 @@
 # Square-ending-in-four reduction
 
+Afires（项目发起与研究协调）发起并协调本项目。数学推导、形式化和验证由 AI 完成。Afires 未参与推导或数学审阅。平台账号为 balacccpbule-ux。
+
 The [formal source](../../reductions/mo-461569.R1.H3.R1.lean) targets hypothesis H3 of the merged [R1 reduction by RobVanProd](https://github.com/lefttosolve2/open-math-agents/blob/d8acaf2e31586acb067818af4386da08d2475bdb/reductions/mo-461569.R1.lean). The original problem concerns positive integers whose square has decimal digit sum nine. H3 asks whether every such root above 375501 ending in 2 or 8, subject to the six-digit suffix bound in R1, equals a power of ten plus two.
 
 The Lean theorem proves that four smaller propositions together imply this H3. For suffix 04 the root is congruent to ±2 modulo 50. The two residual problems concern the decimal weight of the products k(25k+2) and k(25k−2). Suffix 44 gives only the small root 12. For suffix 24, the last four digits must be 0224, 1124, or 1024. The first branch yields only a small root in the wider equation. The second needs an odd exponent. In the third the higher exponent must be odd and the lower even, both at least four. The finite part of the even-exponent exclusion checks strict integer square brackets in the kernel. All four propositions are open inputs to this reduction.

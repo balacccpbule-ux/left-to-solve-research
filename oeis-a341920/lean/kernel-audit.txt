@@ -1,0 +1,26 @@
+Verified 2026-12-02 in a clean temporary module directory.
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Command: python oeis-a341920/lean/check_kernel.py /path/to/formal-conjectures
+Exit code: 0
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking CountingPrototype.lean
+Checking AlgebraBridge.lean
+Checking Coefficients.lean
+Checking TreeCoefficients.lean
+Checking CountingSeries.lean
+Checking DiskSeries.lean
+Checking TutteInputs.lean
+'A341920.DiskCount.pentagon_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.AlgebraBridge.generating_function_of_tutte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.formula_and_recurrence_of_lagrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.Tree.coeff_tree_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.Tree.quartic_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.Tree.tree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.Tree.formula_of_tutte_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.coefficient_fillings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.series_of_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.triangle_series_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.pentagon_series_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A341920.DiskCount.pentagonConjectures_of_tutte' depends on axioms: [propext, Classical.choice, Quot.sound]
