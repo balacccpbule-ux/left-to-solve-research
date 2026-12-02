@@ -1,0 +1,30 @@
+Local verification, 2026-12-02
+
+Lean 4.33.1, release 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+From the research repository root, with the pinned Lake project set up:
+./mo-434911/verify-lean.ps1
+Exit 0. The default build used a fresh output directory. Output:
+Checking Sequence
+Checking StirlingDifference
+Checking BinaryBridge
+Checking MarkedPartitions
+Checking PrintedCoefficient
+Checking SpectralBridge
+Checking SimplifiedCoefficient
+Checking Conjecture
+'MO434911.conjecture_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO434911.conjecture_five_simplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+python -I mo-434911/check.py
+Exit 0. Output:
+1890 original-recurrence comparisons; 3290 exact coefficient comparisons
+409104 actual permutations; 56 parameter triples compared
+133 marked-block coefficients checked by enumerating set partitions
+n=4, p=2, m=2: a(44)=261
+
+The theorem starts from a concrete natural-number sequence satisfying the
+question's recursive equations. Unbounded signed sums and factorial divisions
+are proved in Lean. The permutation enumeration is an independent finite check.
