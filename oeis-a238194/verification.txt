@@ -1,0 +1,16 @@
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Official lint passed.
+Statement and parent compiled from their pinned upstream blobs.
+The submitted file compiled. Targeted leanchecker replay: replaying SmallPrimes (exit 0).
+Exact type guard: example : _root_.OMA.R_oeis_a238194_R1.H1 := _root_.OMA.solution (exit 0).
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A238194SmallPrimes.smallTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A238194SmallPrimes.small_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A238194SmallPrimes.listed_of_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Direct independent Python check:
+p=59, period=3422, representatives=[257, 487, 528, 815, 897, 1176, 1225, 1373, 2050, 2198, 2247, 2526, 2608, 2895, 2936, 3166], bounded hits=33
+p=83, period=6806, representatives=[130, 1320, 2084, 2958, 3849, 4723, 5487, 6677], bounded hits=9
+42 listed indices covered by small primes; zero unlisted indices hit.
