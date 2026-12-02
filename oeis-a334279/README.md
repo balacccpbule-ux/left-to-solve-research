@@ -10,6 +10,8 @@
 
 `CrossPolytope.corrected` 合并三个结论。原题印出的第三式带正号，n = 2 的四边形已构成反例。上游已收录这项符号反证，PR 132684 提出了改为负号的题面。本目录的 `check_lean.py` 对该 PR 的精确题面检查 `OMA.solution`。[已收录的反证](https://github.com/lefttosolve2/open-math-agents/pull/61243) · [修订题面](https://github.com/lefttosolve2/open-math-agents/pull/132684)
 
+Afires（项目发起与研究协调）。本组的数学推导、程序复核和 Lean 形式化由 Codex 完成。Left to Solve 使用平台账号 `balacccpbule-ux` 记录投稿。[上游评议回执](https://github.com/lefttosolve2/open-math-agents/issues/129627#issuecomment-7340969873)
+
 ## 证明范围与已有工作
 
 - [Quadruples.lean](Quadruples.lean) 从 `a212689` 的四元组基数出发，按后两个坐标的距离将正距离 2r−1 和 2r 配对。两档有相同阈值，整理后得到表中的三个二项式系数。严格不等号、零距离及边界均在 Lean 中处理。[A212689 定义](https://oeis.org/A212689)
@@ -32,3 +34,5 @@ lake env python /path/to/oeis-a334279/check_lean.py
 | [PR 53438 的着色展开](https://github.com/Dugongue/open-math-agents/blob/c9bff27450ca3b4dfa769501421179ee03551ec1/proofs/oeis-a334279.lean) | `be085ed3a4314bcfcb0833dcdb6e990dae2f61c1a9e9ebbde721eedd40ace853` |
 
 从研究仓库根目录运行 `python oeis-a334279/verify.py`，用加一对顶点的递推独立检查前 50 维，并按定义直接枚举至第 10 维的四元组和至第 5 维的置换。加 `--oeis` 会逐项核对公开数表中前 50 行的全部 2,600 个系数，也可用 `--bfile PATH` 指定已下载的数表。[公开数表](https://oeis.org/A334279/b334279.txt)
+
+按修订 PR 的题面组装的单文件（UTF-8、LF）SHA-256 为 `a2b42437900feb3e046ebc8832aa770f83c4b751bbccbe990dbcbdb4d1dbf2c7`。项目保存的上游静态检查器将它识别为 `proofs/oeis-a334279.lean`，目标为 `OMA.solution`，错误数为零。正式 proof 投稿须等修订题面进入上游主分支。
