@@ -1,0 +1,22 @@
+A290268 | 2026-12-02 | local verification in the pinned Mathlib project
+Lean 4.33.1 | 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib | 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures | 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Official statement Git blob | 2e7843c167057f582469babb24496a1310ebd6a5
+Reduction Git blob | 3eaad46aa7c6124bb4ff584a6060787b6e5d314b
+Reduction SHA-256 | DE55659BABA5177C5AF2B65CAB375D5D5D2500FC85E7368232F429927DD56D33
+
+Official lint.py: reduction R1, two hypotheses, OK.
+Compiled the complete reduction against OMAStatements.S_oeis_a290268, exit 0.
+Checked the type H1 → H2 → type_of% @OMA.S_oeis_a290268.main from the root namespace.
+For the portable reproduction command, see README.md.
+
+'A290268Kernel.falling_difference_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A290268Kernel.prescribed_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a290268_R1.term_count_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a290268_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+python -I oeis-a290268/check.py | exit 0
+n=0..48: 20825 coefficient comparisons and 66 prescribed holes.
+Seventh derivative, x^-3 column at log powers 0,1,2: [28, 0, 0].
+The exact original conjecture is conditional on H1 and H2. The upper bound has no hypotheses.
