@@ -1,4 +1,6 @@
 {
+  "canonical_roots_sha256": "fd1881908abab591608af804854e1333af031a3aae275db52d702e5f2ed10c84",
+  "canonical_roots_format": "integer ascending; decimal ASCII; one LF after every root",
   "digits": 225,
   "total_roots": 25891,
   "regular_roots": 25874,

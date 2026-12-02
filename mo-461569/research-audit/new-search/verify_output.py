@@ -38,7 +38,12 @@ def validate(prefix,digits,cut_offset=0):
     if digits<=6:
         direct={n for n in range(1,10**digits) if n%10 and weight(n*n)==9}
         assert direct==roots
-    result={'digits':digits,'total_roots':len(roots),'regular_roots':len(regular),
+    canonical=hashlib.sha256()
+    for root in sorted(roots):
+        canonical.update((str(root)+'\n').encode('ascii'))
+    result={'canonical_roots_sha256':canonical.hexdigest(),
+            'canonical_roots_format':'integer ascending; decimal ASCII; one LF after every root',
+            'digits':digits,'total_roots':len(roots),'regular_roots':len(regular),
             'exceptions':sorted(exceptional),'high_roots':sum(x['H'] for x in by_digit.values()),
             'low_roots':sum(x['L'] for x in by_digit.values()),
             'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (roots_path,count_path)}}

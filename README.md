@@ -23,8 +23,10 @@ Lean 检查使用 Lean 4.33.1 及对应的 Mathlib。在配置好该版本 Mathl
 
 ### 后续研究
 
+- [单调平方数归约](mo-461569/monotone-squares.md)将原题连接到 OEIS A028819 的单调根猜想和已知强单调数分类。归约已通过原项目的本地检查器。[上游 PR #180486](https://github.com/lefttosolve2/open-math-agents/pull/180486)
+
 - [数位和的通用高度界](mo-461569/digit-sum-bounds.md)把任意给定根数位和的例外化为显式有限搜索。数位和为 12 的非标准根恰有 39、48、318。
-- [有符号构造的分类](mo-461569/research-constructions/signed_blocks_energy25.txt)处理形如 |P(10^k)| 的根，其中 k≥2、整系数多项式的系数平方和≤25。
+- [有符号构造的分类](mo-461569/research-constructions/signed_blocks_energy38.txt)处理形如 |P(10^k)| 的根，其中 k≥2、整系数多项式的系数平方和≤38。
 - [独立复核记录](mo-461569/research-audit/独立审计记录.txt)列出已检查的证明步骤与计算边界。[C++ / GMP 搜索](mo-461569/research-audit/new-search/square_search.cpp)完成了 n<10^225 的全范围检查，共 25,891 个根，仍为原来的 17 个例外。[225 位结果](mo-461569/research-audit/new-search/run225-v2-verified.json)
 
 ## 只含 2、3、6 的整数

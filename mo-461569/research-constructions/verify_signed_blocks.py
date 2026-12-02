@@ -68,6 +68,7 @@ def energy_vectors(length, budget):
 def check_small_templates(max_energy, max_degree):
     checked = 0
     solutions = 0
+    maximum_weight = max(weight(i) for i in range(max_energy+1))
     for length in range(1, max_degree+2):
         for coefficients in energy_vectors(length, max_energy):
             q = square(coefficients)
@@ -78,10 +79,11 @@ def check_small_templates(max_energy, max_degree):
                 assert predicted == actual, (coefficients, digits, predicted, actual)
                 if actual == 9:
                     solutions += 1
-                    assert sum(coefficients) == 3
                     assert all(c >= 0 for c in coefficients)
+                    nonzero = sorted(c for c in coefficients if c)
+                    assert sum(coefficients) == 3 or nonzero in ([1,5],[6])
                 if negatives:
-                    assert actual >= 1 + 9 * digits - 10
+                    assert actual >= weight(q[0]) + negatives * (9*digits-maximum_weight)
             checked += 1
     return checked, solutions
 
@@ -103,11 +105,11 @@ def check_generic_formula():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--energy", type=int, default=25)
-    parser.add_argument("--degree", type=int, default=7)
+    parser.add_argument("--energy", type=int, default=38)
+    parser.add_argument("--degree", type=int, default=6)
     args = parser.parse_args()
-    if not 1 <= args.energy <= 25 or args.degree < 0:
-        parser.error("use energy 1..25 and a nonnegative degree")
+    if not 1 <= args.energy <= 38 or args.degree < 0:
+        parser.error("use energy 1..38 and a nonnegative degree")
     templates, solutions = check_small_templates(args.energy, args.degree)
     check_generic_formula()
     print(f"energy <= {args.energy} templates checked = {templates}")

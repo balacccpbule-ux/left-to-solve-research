@@ -1,0 +1,117 @@
+Three-term squares with square leading term
+2026-12-02
+
+Theorem. Let 1<=A,C<=3, 1<=B<=9, h>=1 and 0<=n<=2h be integers.
+Then the positive integer solutions of
+
+  Y^2 = A^2*10^(2h) + B*10^n + C^2
+
+are exactly n=h, B=2AC, Y=A*10^h+C.
+
+The following proof handles h>=30. The accompanying standard-library Python
+script tests all remaining 72,819 parameter tuples with exact integer square
+roots. The formal Lean file proves the large-h part independently and provides
+a finite checker with fixed Newton steps and verified square brackets.
+
+Put T=10^h. We have Y>C and Y^2<=18T^2+9. Since T>=10, this implies
+Y+C<5T. Also 5^n divides (Y-C)(Y+C). The factors differ by 2C, which is
+not divisible by 5. Consequently a full 5^n divides one factor, so 5^n<5T.
+
+For h>=30,
+  5^(3h) > 625*10^(2h).
+This is true at 30 and the ratio increases by 125/100 each time h grows by 1.
+If 2n>=3h-2, then 5^(3h)<=25*5^(2n)<625*T^2, a contradiction.
+Thus 2n+3<=3h.
+
+If n<h, then B*10^n+C^2<=9*10^(h-1)+9<2AT+1. The number on the right
+of the target equation lies strictly between (AT)^2 and (AT+1)^2. Hence n>=h.
+Write n=h+k, k>=0. The bound above becomes 2k+3<=h. Let
+  Z=2AY, Q=2A^2*T+B*10^k.
+The original equation gives the exact identity
+  Z^2 + B^2*10^(2k) = Q^2 + 4A^2*C^2.
+Both correction terms are strictly smaller than Q, since
+  B^2*10^(2k)<=81*T/1000<2A^2*T<=Q
+and
+  4A^2*C^2<=36A^2<2A^2*T<=Q.
+Two distinct nonnegative integer squares Z^2 and Q^2 differ by at least Q,
+so the identity forces Z=Q and B*10^k=2AC. The latter equation cannot have
+k>0, because 5 does not divide AC. Thus k=0, B=2AC, and Y=AT+C.
+The converse follows by direct expansion.
+
+Corollary for the original digit-sum-nine problem. If n^2 has exactly three
+nonzero decimal digits, its leading nonzero digit is 1, 4 or 9 and its leading
+position is even, then its last digit is a square in {1,4,9} whenever it is 1
+or 4. The theorem gives the standard roots 10^h+2 and 2*10^h+1 in the
+digit-sum-nine case. The remaining last-digit-5 and last-digit-6 three-digit
+cases are separate two-term equations and can be settled by factoring, as
+described next. The theorem itself is a complete classification of the
+stated equation; it does not settle all three-nonzero-digit squares in base 10.
+
+Last digit 5. A three-digit square of decimal digit sum 9 ending in 5 must
+end in 25, so it is 2*10^m+25 (m>=2). For m=2 its root is 15; for m=3
+its root is 45. For m>=3 divide by 25 and put Y=5z. Then z is odd and
+((z-1)/2)*((z+1)/2)=2^(m-1)*5^(m-2). The two factors are consecutive
+and coprime. Either one is 1, which gives m=2, or the factors are
+2^(m-1) and 5^(m-2), which are consecutive only when m=3. For m>=4,
+5^(m-2)>2^(m-1)+1, by induction from m=4. Hence 15 and 45 are complete.
+
+Last digit 6. A three-digit square of decimal digit sum 9 ending in 6 must
+end in 16, so it is 2*10^m+16 (m>=2). For m=2,3,4,5 a direct exact
+square-root test rejects each value. For m>=6 set Y=4z, so z is odd and
+((z-1)/2)*((z+1)/2)=2^(m-5)*5^m. Coprimality again places all the 2-power
+in one factor and all the 5-power in the other, unless one is 1. The latter
+case would force the product to be 2; the former would force consecutive
+numbers 2^(m-5),5^m, although 5^m>2^(m-5)+1 for all m>=6. Thus no such
+three-digit square exists.
+
+Source and scope. The original problem is MathOverflow 461569 and OEIS
+A384094/A384095. This argument was developed independently from the local
+notes. It can serve as a directly checkable auxiliary classification. Any
+priority claim requires a separate literature check.
+https://mathoverflow.net/questions/461569
+https://oeis.org/A384094
+https://oeis.org/A384095
+
+Two complete last-two-digit cases
+
+If a decimal square of digit sum nine ends in 61, the higher part has digit
+sum two. Write its value as 100(10^a+10^b)+61. If both a,b are positive,
+this is 5 modulo 8 and cannot be a square. Otherwise one is zero, and the
+equation is Y²=10^(a+2)+161. Modulo 11 the right side is either 8 or 6,
+both nonsquares. Thus no such square ends in 61.
+
+If it ends in 44, its higher part has digit sum one, so Y²=10^m+44 with
+m>=2. Modulo 11, odd m gives -1, a nonsquare. Put m=2h. If h>=2, the
+value lies strictly between 10^(2h) and (10^h+1)² because 44<2*10^h+1.
+The sole remaining case h=1 is 144=12². Both univariate conclusions are
+fully kernel-checked in SuffixExclusions.lean.
+
+A completed branch of the last-two-digit-24 decomposition
+
+The complete elementary decomposition for a square of digit sum nine ending
+in 24 leaves 18, the equations Y²=10^m+224 and Y²=10^m+1124 (m>=4), or
+Y²=10^a+10^b+1024 with a,b>=4. To see this, write the higher part M as a
+sum of three powers of ten and count x terms with exponent 0 and y terms
+with exponent 1. Since squares of even numbers are 0 or 4 modulo 16,
+4M+8 modulo 16 forces x+2y to be 2 or 3 modulo 4. With x+y<=3, the
+only pairs are (0,1),(0,3),(1,1),(2,0),(3,0). The first gives the 1024
+branch, (1,1) gives 1124, (2,0) gives 224, and (3,0) gives 324=18².
+The (0,3) value 3024 is 10 modulo 11 and is not a square.
+
+The 224 equation has only m=2,Y=18
+if m>=2. Indeed modulo 7, 10 is a quadratic nonresidue and 224 vanishes,
+forcing m even. For m=2h>=6, 224<2*10^h+1 excludes a square. The m=4
+case is 10224, which is a quadratic nonresidue modulo 19. This conclusion
+is also kernel-checked in SuffixExclusions.lean. The 1124 branch contains
+the known solution m=5,Y=318 and remains open at arbitrarily large m.
+
+For the 1024 branch assume a=2h is even and b<=a. For h>=30 let T=10^h.
+Y²=T²+10^b+1024 gives Y+32<2T. Since 5 does not divide 64, a full
+5^b divides one factor of (Y-32)(Y+32), hence 5^b<2T. The previous growth
+argument gives 2b+3<=3h. If b<h, the right side is between T² and (T+1)².
+Otherwise b=h+k and
+  (2Y)²+10^(2k)=(2T+10^k)²+4096.
+The two correction terms are both less than 2T, so 2Y=2T+10^k and
+10^k=64, impossible. Checking h<30 leaves only (h,b,Y)=(2,0,105), which
+does not meet b>=4. Thus the entire even-highest-exponent 1024 branch
+is excluded. Even1024.lean formalizes this result, including its finite part.
