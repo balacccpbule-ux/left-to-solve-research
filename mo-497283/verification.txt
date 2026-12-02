@@ -24,3 +24,16 @@ Checking BoardDP
 'CorridorRooks.partition_eq_closedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CorridorRooks.rookPolynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 The corridor polynomial theorem formalizes the partial-bijection/private-leaf model. Its geometric identification and the arbitrary-band formula are written proofs in README.md.
+
+From an empty build directory, independent of local .olean artifacts:
+python mo-497283/check_lean.py --project /path/to/formal-conjectures --lake /path/to/bin/lake
+GeneralBoard.lean SHA-256 27641592e9c75ec58a63d1749b0781c1d8106f08e0dfd9ce3fb9ba5013565d54
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Strict compile: GeneralBoard
+Strict compile: Corridors
+Strict compile: Example
+'CorridorRooks.sample_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridRooks.rook_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorridorRooks.rookPolynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorridorRooks.sample_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0, warnings treated as errors. The source in standalone/GeneralBoard.lean has the audited SHA-256 printed above.

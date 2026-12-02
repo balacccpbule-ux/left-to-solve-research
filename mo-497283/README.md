@@ -56,3 +56,9 @@ $$=1+39T+573T^2+4036T^3+14325T^4+24375T^5+15625T^6.$$
 ## 数值复核
 
 运行 `python -B mo-497283/verify.py`。程序逐一穷举 512 种 $3\times3$ 子棋盘的真实格子配置，并检查所有 $0\le m,n\le4$ 的 961 种行列选择，将走廊公式与通用递推逐系数比较。39 格原图还单独核对了全部系数。[复核程序](verify.py)
+
+## 形式化范围与复现
+
+[总定理](BoardDP.lean) 从真实格子集合与遮挡规则出发，对任意有限棋盘及任意非负的 k 证明 k 车放法数等于状态求和。[可独立编译的总证明](standalone/GeneralBoard.lean) 只导入 Mathlib。[走廊模型](Corridors.lean) 的形式化从核心的部分双射及私有边选择出发；几何棋盘拆成该模型及任意宽带公式的对应关系见上文的书面证明。[原图参数](Example.lean) 在该模型中由 Lean 展开到完整多项式。
+
+使用 Lean 4.33.1，在本仓库根执行 `python mo-497283/check_lean.py --project /path/to/formal-conjectures --lake /path/to/bin/lake`。脚本在空目录编译并核查公理，`--emit` 可导出通用证明的相同字节。[版本、哈希和审计输出](verification.txt) · [上游研究补充 #183504](https://github.com/lefttosolve2/open-math-agents/issues/183504)
