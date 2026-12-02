@@ -1,0 +1,40 @@
+A265233 / 2026-12-02
+Afires（项目发起与研究协调）, balacccpbule-ux
+Clean Lean build, eight project modules; warnings treated as errors; exit status 0.
+Command (schematic paths):
+python oeis-a265233/check_lean.py /path/to/formal-conjectures --lake /path/to/lean/bin/lake
+Formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+The row-major Valid and a declarations match the whitespace-stripped declarations
+of upstream statements/oeis-a265233.lean at blob e6f18f4baf182a80a824b47131c81c88afc7b49e.
+The analytic all-orders asymptotic expansion is a written derivation. Its exact
+logarithmic coefficient transfer lemma is among the audited Lean results.
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking ColumnCount
+Checking ConstantTerm
+'A265233.ConstantTerm.constantTerm_columnPolynomial_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FranelRecurrence
+Checking LogTransfer
+'A265233.Transfer.log_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LabelledFranel
+'A265233.labelled_franel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RawArray
+Checking RowMajor
+'A265233.RowMajor.rawLabelled_card_eq_six_mul_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A265233.RowMajor.a_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Corrected
+'A265233.canonical_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A265233.canonical_franel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A265233.mathar_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A265233.canonical_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A265233.canonical_franel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A265233.mathar_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A265233.Transfer.log_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent exact checks: python oeis-a265233/verify.py
+Exact column variances agree for q=3..14.
+Relative corrections c[0:11] = 1, 0, 1/3, 2/3, 2, 70/9, 994/27, 5558/27, 3991/3, 791110/81, 2169529/27
+Exact recurrence residual vanishes through degree 17.
+Direct row-major enumeration for n=0..4: [1, 1, 7, 56, 495]
+Array walk, Franel sum and recurrence agree through n=36; a(36) = 1809673945265930429707658453249801022
