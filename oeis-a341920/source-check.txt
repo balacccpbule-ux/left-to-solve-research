@@ -1,0 +1,48 @@
+Source check on 2026-12-02
+
+OEIS A341920 currently labels its closed form and first-order recurrence
+as Peter Bala's conjectures, dated 2022-02-06. The defining count is the
+number of simple strong triangulations of a fixed pentagon with n interior
+vertices. It is row m=2 of A210664.
+https://oeis.org/A341920
+
+The only matching open pull request located was #111592. Its sole changed
+file is statements/oeis-a341920.lean. Its description explicitly says the
+conjectured closed form is used as the sequence's definition and the target
+is the first-order recurrence. This supplies no bridge from actual maps
+to the closed expression. The main Git tree checked here contains no
+proofs/oeis-a341920.lean file.
+https://github.com/lefttosolve2/open-math-agents/pull/111592
+
+Exact-number, title, and formula searches located the OEIS page and mirrors.
+No separate explicit all-n proof of the pentagon specialization was found
+in those searches. This search record is not a mathematical priority claim.
+
+The independently derived proof instead uses three established inputs
+from W. T. Tutte's original 1962 paper, all checked against the primary PDF:
+  pages 21-23 define the fixed-boundary strong and simple triangulations;
+  page 24, equation (2.5), gives the simple-core substitution;
+  pages 31-32, equations (5.11) and (5.13), give the triangle and pentagon
+  counts before the simple-core restriction.
+The paper says after (2.5) that it carries out the simple-core coefficient
+calculation only for m=0. The present argument performs m=2 explicitly.
+
+The foundations and their enumeration are Tutte's. The local argument is
+an explicit coefficient corollary that resolves the two displayed OEIS
+identities. It is presented as a traditional mathematical proof from
+published enumeration theorems and formal Lagrange inversion.
+
+https://doi.org/10.4153/CJM-1962-002-9
+https://sites.math.rutgers.edu/~zeilberg/akherim/tutte1962a.pdf
+https://oeis.org/A341856
+https://oeis.org/A210664
+
+The cached numerical table oeis-b341920.txt was obtained from
+https://oeis.org/A341920/b341920.txt . The OEIS entry credits Andrew
+Howroyd for this 500-term table. It is used as an external consistency
+check; the counting derivation uses Tutte's theorem independently.
+
+Rathie's 1974 follow-up is cited by the surrounding OEIS entries. Its full
+text was not inspected in this check, so no claim of first publication of
+the specialized formula is made. The self-contained derivation relies on
+the directly inspected 1962 primary paper.

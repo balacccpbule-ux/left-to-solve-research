@@ -1,0 +1,51 @@
+{
+  "problem": "https://mathoverflow.net/questions/461569",
+  "root_digit_sum": 24,
+  "square_digit_sum": 9,
+  "normalized_roots": [],
+  "global_digit_bound": 2080,
+  "sparse_root_digit_bound": 385,
+  "sparse_root_nonzero_digits_max": 7,
+  "verification": "written mathematical bounds and exhaustive exact-integer searches",
+  "source": "search_weight_gmp.cpp",
+  "source_sha256": "432bea94c8a5ac12de4857398f9a65fed721e7a3d0f2796edcd26f8585429d35",
+  "source_hash_encoding": "UTF-8 with LF line endings",
+  "runs": [
+    {
+      "side": "hi",
+      "digits": 2080,
+      "minimum_nonzero_digits": 8,
+      "threads": 6,
+      "nodes": 378569952,
+      "roots": [],
+      "log": "high2080-run.log"
+    },
+    {
+      "side": "lo",
+      "digits": 2080,
+      "minimum_nonzero_digits": 8,
+      "threads": 6,
+      "nodes": 939393535,
+      "roots": [],
+      "log": "low2080-run.log"
+    },
+    {
+      "side": "hi",
+      "digits": 385,
+      "minimum_nonzero_digits": 0,
+      "threads": 6,
+      "nodes": 3719062,
+      "roots": [],
+      "log": "high385-all-run.log"
+    },
+    {
+      "side": "lo",
+      "digits": 385,
+      "minimum_nonzero_digits": 0,
+      "threads": 6,
+      "nodes": 6045445,
+      "roots": [],
+      "log": "low385-all-run.log"
+    }
+  ]
+}

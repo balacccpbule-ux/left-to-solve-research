@@ -1,0 +1,19 @@
+{
+  "source": "../one-zero/prefix_light_gmp.cpp",
+  "source_sha256": "8c59abe2eae8fbe1906325df9a0138bd3355f528f33e03a942c07daaa1e35e1b",
+  "native_arguments": [
+    512,
+    7,
+    2,
+    6,
+    "cap7.json"
+  ],
+  "lower_budget_arguments": [
+    512,
+    6,
+    2,
+    6,
+    "cap6.json"
+  ],
+  "description": "reuse the bounded-zero GMP prefix search, with at most two root zeros"
+}

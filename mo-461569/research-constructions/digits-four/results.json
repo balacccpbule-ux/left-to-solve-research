@@ -1,0 +1,22 @@
+{
+  "problem": "https://mathoverflow.net/questions/461569",
+  "claim": "A positive integer whose decimal digits are at most four and whose square has digit sum nine is a sum of three powers of ten or is 321 times a power of ten.",
+  "proof": "classification.txt",
+  "supporting_lemmas": ["leading_trailing_four.txt", "high_three_powers.txt"],
+  "proof_status": "written proof awaiting independent review",
+  "formal_verified_component": {
+    "file": "FirstCarryCases.lean",
+    "theorem": "DecimalSquareFour.first_carry_cases",
+    "lean_version": "4.33.1",
+    "axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "verification": {
+    "exact_rational_gap_rows": 9,
+    "forced_prefix_digit_trials": 110,
+    "positive_decimal_roots_checked": 1953124,
+    "maximum_root_digits": 9,
+    "digit_sum_nine_squares_found": 172,
+    "normalized_exceptions": [321]
+  },
+  "verification_scripts": ["check_gaps.py", "check_forced_prefixes.py", "verify_digits_four.py"]
+}

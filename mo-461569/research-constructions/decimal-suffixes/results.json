@@ -1,0 +1,9 @@
+{
+  "claim": "The square of an arbitrary natural number cannot have decimal digit sum nine and final two digits 61.",
+  "file": "GlobalSuffix61.lean",
+  "theorem": "DecimalSquareSuffixes.digit_sum_nine_excludes_suffix_sixty_one",
+  "formal_status": "compiled and axioms audited",
+  "lean_version": "4.33.1",
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "additional_written_classification": "The only square of decimal digit sum nine ending in 44 is 144."
+}

@@ -1,0 +1,19 @@
+{
+  "problem": "https://mathoverflow.net/questions/461569",
+  "claims": [
+    "No positive root without the decimal digit nine has square 100*(10^a+10^b)+16.",
+    "A positive root without the decimal digit nine of 100*(10^a+10^b)+25 is 45 or 10^e+5 with e>=1."
+  ],
+  "proof": "sparse_suffix_no_nine.txt",
+  "proof_status": "written proof awaiting independent review",
+  "certificate": "prefix-gaps.json",
+  "verifier": "verify_certificate.py",
+  "finite_verification": {
+    "odd_exact_gap_rows": 16,
+    "odd_tail_row": 1,
+    "even_exact_gap_rows": 2,
+    "small_exponent_checks": 292,
+    "constant16_roots": [],
+    "constant25_roots": [45]
+  }
+}

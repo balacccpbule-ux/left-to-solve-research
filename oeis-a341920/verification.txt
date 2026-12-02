@@ -1,0 +1,16 @@
+Verified on 2026-12-02.
+
+python check.py --core-degree 75 --oeis
+Tutte separator substitution independently agrees through n=75.
+First counts: 1,5,20,85,385,1836,9120,46805,246675,1328925,7292688,40652780.
+All 500 public OEIS values agree with the expression.
+
+The finite script recomputes the triangle enumerator from Tutte (5.11),
+the pentagon enumerator from the original finite sum (5.10), then solves
+B(y)=g(y)^3 R(y*g(y)^2) coefficient by coefficient. Its core counts are
+independent of the conjectured expression. The all-n proof is the formal
+Lagrange-inversion argument in proof.txt; these numerical checks establish
+consistency and conventions.
+
+No full Lean theorem linking the combinatorial counts to the expression
+has been constructed in this directory.

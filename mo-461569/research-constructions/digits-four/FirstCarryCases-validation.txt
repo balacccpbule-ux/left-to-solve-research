@@ -1,0 +1,8 @@
+Lean 4.33.1
+The file FirstCarryCases.lean compiled successfully.
+
+The separate local axiom audit printed
+'DecimalSquareFour.first_carry_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+This theorem formalizes the numerical first-carry case exhaustion. The complete
+decimal-digit classification remains a written proof in classification.txt.
