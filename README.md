@@ -1,5 +1,9 @@
 # Left to Solve 数学研究记录
 
+**Afires（项目发起与研究协调）** 组织本项目的 AI 辅助数学研究。数学推导、计算和 Lean 形式化由 AI 工具完成，各题目录记录证明范围与复现方法。
+
+Left to Solve 按 GitHub 账号 `@balacccpbule-ux` 登记本项目的贡献。[Afires 的网站贡献页](https://lefttosolve.com/a/balacccpbule-ux) · [网站投稿状态](https://lefttosolve.com/api/pending?handle=balacccpbule-ux)
+
 ## 平方数的十进制数位和为 9
 
 设正整数 n 的末位非零，且 n² 的十进制各位之和等于 9。原题问，超过 375501 的 n 是否都能写成 10^a+10^b+1、5·10^a+1 或 10^a+5。一般情形仍然开放。[原题](https://mathoverflow.net/questions/461569) · [OEIS A384095](https://oeis.org/A384095) · [卡池](https://lefttosolve.com/p/mo-461569)
