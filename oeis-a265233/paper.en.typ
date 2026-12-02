@@ -47,7 +47,7 @@ Indeed $p=x-19x^2+96x^3-144x^4$. Comparing coefficients of $x^(n-1)$ gives the c
 
 = 3. The first corrections
 Let $c_0=1$. For each fixed nonnegative integer $K$,
-$ a_n = 12^n/(2pi sqrt(3) n) (sum_(h=0)^K c_h n^(-h) + O_K(n^(-K-1))). $
+$ a_n = 12^n/(2pi sqrt(3) n) (sum_(h=0)^K c_h n^(-h) + O_(K)(n^(-K-1))). $
 The coefficients through order eight are
 #align(center)[#table(columns: 10, inset: 4pt, stroke: 0.35pt,
   [$h$],[0],[1],[2],[3],[4],[5],[6],[7],[8],
@@ -73,7 +73,7 @@ $ c_h = [t^h] sum_(j=0)^h (-1)^j j! d_j t^j product_(r=1)^j (1-r t)^(-1). $
 = 5. Changing the number of rows
 For fixed $q>=3$, use $q$ rows and $q$ labels with the same balance and first-occurrence conventions. Let $C_(q,n)$ count the arrays, $M=q(q-1)^(q-1)$, $rho=-1/(q-1)$, and
 $ lambda=(q-2)/q + (2(q-1))/q^3 (1-rho^q). $
-Then $C_(q,n)=sqrt(q) M^n (1+O_q(n^(-1)))/(q! (2pi lambda n)^((q-1)/2))$. For $q=3$ this recovers Jin’s leading term. For $q=2$ each column is already balanced and $C_(2,n)=2^(n-1)$ for $n>=1$.
+Then $C_(q,n)=sqrt(q) M^n (1+O_(q)(n^(-1)))/(q! (2pi lambda n)^((q-1)/2))$. For $q=3$ this recovers Jin’s leading term. For $q=2$ each column is already balanced and $C_(2,n)=2^(n-1)$ for $n>=1$.
 
 #pagebreak()
 = 6. Lattice normalization and verification
@@ -81,7 +81,7 @@ Then $C_(q,n)=sqrt(q) M^n (1+O_q(n^(-1)))/(q! (2pi lambda n)^((q-1)/2))$. For $q
 $ lambda=1+(2/q)sum_(d=1)^(q-1)(q-d)rho^d. $
 Color symmetry and the fixed sum imply $op("Cov")(X)=lambda(I-J/q)$. Deleting one coordinate leaves determinant $lambda^(q-1)/q$. A column with every color once gives the zero centered step. Given two colors, columns with different first entries and a common suffix starting with a third color have difference $e_i-e_j$. Hence the reduced steps span the full integer lattice, and only the zero torus frequency has characteristic function of modulus one.
 
-Fourier inversion at the origin gives the stated Gaussian constant. Specifically, scale frequency by $1/sqrt(n)$ and truncate at radius $n^(1/12)$ in the scaled coordinates. The odd cubic term integrates to zero. Finite support bounds the remaining relative error by an integrable Gaussian times $O_q(1/n)$ times a polynomial of degree six. A quadratic bound near zero and compactness off that neighbourhood control the omitted tails. Multiply by $M^n/q!$ to restore the labeled columns and canonical labeling. The estimate is for fixed $q$.
+Fourier inversion at the origin gives the stated Gaussian constant. Specifically, scale frequency by $1/sqrt(n)$ and truncate at radius $n^(1/12)$ in the scaled coordinates. The odd cubic term integrates to zero. Finite support bounds the remaining relative error by an integrable Gaussian times $O_(q)(1/n)$ times a polynomial of degree six. A quadratic bound near zero and compactness off that neighbourhood control the omitted tails. Multiply by $M^n/q!$ to restore the labeled columns and canonical labeling. The estimate is for fixed $q$.
 
 *Verification and scope.* Lean 4.33.1 checks the canonical count, the finite-sum identity, the recurrence for all $n>=4$, the initial values and Lemma 2. The audit of the main declarations lists only `propext`, `Classical.choice`, and `Quot.sound`. The analytic estimates are written proofs. The Python verifier directly enumerates canonical arrays through width four, checks both exact sums through width 36, and substitutes the expansion into the recurrence through degree 17. Run `python oeis-a265233/verify.py`; for the Lean build use `check_lean.py` and the versions recorded in [5].
 
