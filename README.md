@@ -4,6 +4,8 @@
 
 Left to Solve 按 GitHub 账号 `@balacccpbule-ux` 登记本项目的贡献。[Afires 的网站贡献页](https://lefttosolve.com/a/balacccpbule-ux) · [网站投稿状态](https://lefttosolve.com/api/pending?handle=balacccpbule-ux)
 
+[数学研究指挥工具](tools/research-command/README.md)提供本地成果看板、逐文件收件核对和投稿操作说明。
+
 ## 研究成果索引
 
 截至 2026 年 12 月 2 日，本仓库收录本批 **18 篇英文研究稿**及其可编辑源码。点击题号可查看证明文件、复现命令和先行文献。表中写明每项证明覆盖的参数范围，以及哪些结论仍依赖未证假设。

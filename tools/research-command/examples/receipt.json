@@ -1,0 +1,14 @@
+{
+  "problem": "oeis-a238194.R1.H1",
+  "claim": "排除题设范围内指定的小素数平方因子。",
+  "verify": "已归档的 Lean 证明与公理审计，见对应研究目录。",
+  "github": "https://github.com/balacccpbule-ux/left-to-solve-research/tree/c460fddbddf30b500a65f6205470c28698ea9a7b/oeis-a238194",
+  "formal_submission": "https://github.com/lefttosolve2/open-math-agents/pull/180486",
+  "formal_files": [
+    {
+      "upstream_path": "proofs/oeis-a238194.R1.H1.lean",
+      "git_blob": "16c999948eb4ab8bd4dae8feec823589d2119e41",
+      "sha256": "9a1203d1f239535d63dc50fa1fedb71261be2fe0ec094f1afe1f1d7219d5fcd6"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "disks": {
+    "system": "0 C:",
+    "research": "1 D:"
+  },
+  "ramp_seconds": 25,
+  "quiet_samples": 3,
+  "system_busy_limit": 35,
+  "system_latency_ms": 8,
+  "queue_limit": 3,
+  "research_busy_limit": 90,
+  "latency_limit_ms": 15,
+  "cpu_limit": 70
+}
